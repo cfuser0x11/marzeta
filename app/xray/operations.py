@@ -64,10 +64,10 @@ def add_user(dbuser: "DBUser"):
         for inbound_tag in inbound_tags:
             inbound = xray.config.inbounds_by_tag.get(inbound_tag, {})
 
-            try:
-                proxy_settings = user.proxies[proxy_type].dict(no_obj=True)
-            except KeyError:
-                pass
+            proxy_settings_obj = user.proxies.get(proxy_type)
+            if not proxy_settings_obj:
+                continue
+            proxy_settings = proxy_settings_obj.dict(no_obj=True)
             account = proxy_type.account_model(email=email, **proxy_settings)
 
             # XTLS currently only supports transmission methods of TCP and mKCP
@@ -110,10 +110,10 @@ def update_user(dbuser: "DBUser"):
             active_inbounds.append(inbound_tag)
             inbound = xray.config.inbounds_by_tag.get(inbound_tag, {})
 
-            try:
-                proxy_settings = user.proxies[proxy_type].dict(no_obj=True)
-            except KeyError:
-                pass
+            proxy_settings_obj = user.proxies.get(proxy_type)
+            if not proxy_settings_obj:
+                continue
+            proxy_settings = proxy_settings_obj.dict(no_obj=True)
             account = proxy_type.account_model(email=email, **proxy_settings)
 
             # XTLS currently only supports transmission methods of TCP and mKCP
@@ -188,7 +188,6 @@ def _change_node_status(node_id: int, status: NodeStatus, message: str = None, v
             db.rollback()
 
 
-global _connecting_nodes
 _connecting_nodes = {}
 
 
@@ -271,6 +270,7 @@ def restart_node(node_id, config=None):
 
 __all__ = [
     "add_user",
+    "update_user",
     "remove_user",
     "add_node",
     "remove_node",

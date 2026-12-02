@@ -11,7 +11,6 @@ from app.xray.node import XRayNode
 from config import XRAY_ASSETS_PATH, XRAY_EXECUTABLE_PATH, XRAY_JSON
 from xray_api import XRay as XRayAPI
 from xray_api import exceptions, types
-from xray_api import exceptions as exc
 
 core = XRayCore(XRAY_EXECUTABLE_PATH, XRAY_ASSETS_PATH)
 
@@ -63,6 +62,10 @@ def hosts(storage: dict):
                     "noise_setting": host.noise_setting,
                     "random_user_agent": host.random_user_agent,
                     "use_sni_as_host": host.use_sni_as_host,
+                    "pinned_peer_cert_sha256": host.pinned_peer_cert_sha256,
+                    "verify_peer_cert_by_name": host.verify_peer_cert_by_name,
+                    "ech_setting": host.ech_setting,
+                    "finalmask_setting": host.finalmask_setting,
                 } for host in inbound_hosts if not host.is_disabled
             ]
 
@@ -75,7 +78,6 @@ __all__ = [
     "nodes",
     "operations",
     "exceptions",
-    "exc",
     "types",
     "XRayConfig",
     "XRayCore",

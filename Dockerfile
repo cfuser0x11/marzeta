@@ -28,7 +28,9 @@ COPY --from=build /usr/local/share/xray /usr/local/share/xray
 
 COPY . /code
 
-RUN ln -s /code/marzban-cli.py /usr/bin/marzban-cli \
+RUN sed -i '1s/^\xef\xbb\xbf//' /code/marzban-cli.py \
+    && sed -i 's/\r$//' /code/marzban-cli.py \
+    && ln -s /code/marzban-cli.py /usr/bin/marzban-cli \
     && chmod +x /usr/bin/marzban-cli \
     && marzban-cli completion install --shell bash
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from copy import deepcopy
-from pathlib import PosixPath
+from pathlib import Path
 from typing import Union
 
 import commentjson
@@ -28,7 +28,7 @@ def merge_dicts(a, b):  # B will override A dictionary key and values
 
 class XRayConfig(dict):
     def __init__(self,
-                 config: Union[dict, str, PosixPath] = {},
+                 config: Union[dict, str, Path] = {},
                  api_host: str = "127.0.0.1",
                  api_port: int = 8080):
         if isinstance(config, str):
@@ -40,7 +40,7 @@ class XRayConfig(dict):
                 with open(config, 'r') as file:
                     config = commentjson.loads(file.read())
 
-        if isinstance(config, PosixPath):
+        if isinstance(config, Path):
             with open(config, 'r') as file:
                 config = commentjson.loads(file.read())
 
@@ -65,7 +65,6 @@ class XRayConfig(dict):
         api_inbound = self.get_inbound("API_INBOUND")
         if api_inbound:
             api_inbound["listen"] = self.api_host
-            api_inbound["listen"]["address"] = self.api_host
             api_inbound["port"] = self.api_port
             return
 
@@ -142,6 +141,9 @@ class XRayConfig(dict):
 
     def _resolve_inbounds(self):
         for inbound in self['inbounds']:
+            if inbound.get('protocol') == 'hysteria':
+                inbound['protocol'] = 'hysteria2'
+
             if not inbound['protocol'] in ProxyTypes._value2member_map_:
                 continue
 
@@ -163,7 +165,11 @@ class XRayConfig(dict):
                 "host": [],
                 "path": "",
                 "header_type": "",
-                "is_fallback": False
+                "is_fallback": False,
+                "finalmask": {},
+                "pinned_peer_cert_sha256": "",
+                "verify_peer_cert_by_name": "",
+                "ech_setting": "",
             }
 
             # port settings
@@ -180,9 +186,20 @@ class XRayConfig(dict):
             # stream settings
             if stream := inbound.get('streamSettings'):
                 net = stream.get('network', 'tcp')
-                net_settings = stream.get(f"{net}Settings", {})
+                net_settings = (
+                    stream.get(f"{net}Settings")
+                    or (stream.get("xhttpSettings") if net == "splithttp" else stream.get("splithttpSettings") if net == "xhttp" else None)
+                    or {}
+                )
                 security = stream.get("security")
-                tls_settings = stream.get(f"{security}Settings")
+                tls_settings = stream.get(f"{security}Settings", {})
+
+                if finalmask := stream.get('finalmask'):
+                    settings['finalmask'] = finalmask
+
+                if sockopt := stream.get('sockopt'):
+                    if 'trustedXForwardedFor' in sockopt:
+                        settings['trustedXForwardedFor'] = sockopt['trustedXForwardedFor']
 
                 if settings['is_fallback'] is True:
                     # probably this is a fallback
@@ -197,20 +214,28 @@ class XRayConfig(dict):
                     # settings['fp']
                     # settings['alpn']
                     settings['tls'] = 'tls'
-                    for certificate in tls_settings.get('certificates', []):
+                    if tls_settings:
+                        if pcs := tls_settings.get('pinnedPeerCertSha256'):
+                            settings['pinned_peer_cert_sha256'] = pcs
+                        if vcn := tls_settings.get('verifyPeerCertByName'):
+                            settings['verify_peer_cert_by_name'] = vcn
+                        if ech := tls_settings.get('echForceQuery'):
+                            settings['ech_setting'] = str(ech)
 
-                        if certificate.get("certificateFile", None):
-                            with open(certificate['certificateFile'], 'rb') as file:
-                                cert = file.read()
+                        for certificate in tls_settings.get('certificates', []):
+
+                            if certificate.get("certificateFile", None):
+                                with open(certificate['certificateFile'], 'rb') as file:
+                                    cert = file.read()
+                                    settings['sni'].extend(get_cert_SANs(cert))
+
+                            if certificate.get("certificate", None):
+                                cert = certificate['certificate']
+                                if isinstance(cert, list):
+                                    cert = '\n'.join(cert)
+                                if isinstance(cert, str):
+                                    cert = cert.encode()
                                 settings['sni'].extend(get_cert_SANs(cert))
-
-                        if certificate.get("certificate", None):
-                            cert = certificate['certificate']
-                            if isinstance(cert, list):
-                                cert = '\n'.join(cert)
-                            if isinstance(cert, str):
-                                cert = cert.encode()
-                            settings['sni'].extend(get_cert_SANs(cert))
 
                 elif security == 'reality':
                     settings['fp'] = 'chrome'
@@ -244,7 +269,7 @@ class XRayConfig(dict):
                             f"You need to define at least one shortID in realitySettings of {inbound['tag']}")
                     try:
                         settings['spx'] = tls_settings.get('SpiderX')
-                    except:
+                    except Exception:
                         settings['spx'] = ""
 
                 if net in ('tcp', 'raw'):
@@ -325,6 +350,14 @@ class XRayConfig(dict):
                     settings['host'] = net_settings.get('host') or net_settings.get('Host', '')
                     settings['path'] = net_settings.get('path', '')
 
+                elif net in ("hysteria", "hysteria2"):
+                    settings['version'] = net_settings.get('version', 2)
+                    settings['auth'] = net_settings.get('auth', '')
+                    settings['congestion'] = net_settings.get('congestion', 'brutal')
+                    settings['up'] = net_settings.get('up', '')
+                    settings['down'] = net_settings.get('down', '')
+                    settings['udphop'] = net_settings.get('udphop', {})
+
                 else:
                     settings['path'] = net_settings.get('path', '')
                     host = net_settings.get(
@@ -346,11 +379,6 @@ class XRayConfig(dict):
         for inbound in self['inbounds']:
             if inbound['tag'] == tag:
                 return inbound
-
-    def get_outbound(self, tag) -> dict:
-        for outbound in self['outbounds']:
-            if outbound['tag'] == tag:
-                return outbound
 
     def to_json(self, **json_kwargs):
         return json.dumps(self, **json_kwargs)

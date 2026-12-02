@@ -160,3 +160,39 @@ xray-core
 *-dev.yml
 *-dev.yaml
 *-debug.*
+
+# Plugin runtime state
+plugins/.plugins_state.json
+.plugins_state.json
+
+# Marzeta runtime settings & generated configs
+marzeta_settings.json
+*.sqlite
+*.db-journal
+
+# Plugins backup & runtime plugin data
+plugins_backup/
+plugins/*/config.json
+plugins/*/devices.json
+
+# Frontend / Node / Vite (app/dashboard)
+node_modules/
+app/dashboard/dist/
+app/dashboard/stats.html
+app/dashboard/run_vite.bat
+.env.local
+.env.*.local
+
+# Agent session artifacts (keep .agents/skills/)
+.agents/teamwork/
+.claude/launch.json
+
+# Scratch, backups, and debug/test artifacts
+scratch/
+*.bak
+*.tmp
+*.orig
+test_*.html
+crop_*.png
+.DS_Store
+Thumbs.db

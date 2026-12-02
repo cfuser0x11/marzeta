@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<!-- Cache-Control: private, no-store -->
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ user.username }} • Subscription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Marzban Dashboard Design Tokens */
+    :root {
+      --bg: #171923;
+      --surface: #222C3B;
+      --surface-hover: #2D3748;
+      --line: #4A5568;
+      --text: #F7FAFC;
+      --text-2: #A0AEC0;
+      --accent: #396fe4;
+      --accent-hover: #3364cd;
+      --accent-pressed: #2e59b6;
+      --focus-ring: #749aec;
+
+      --success: #48bb78;
+      --success-bg: rgba(72, 187, 120, 0.16);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --danger: #e53e3e;
+      --danger-bg: rgba(229, 62, 62, 0.16);
+      --purple: #805ad5;
+      --purple-bg: rgba(128, 90, 213, 0.16);
+      --gray-pill: #a0aec0;
+      --gray-pill-bg: rgba(160, 174, 192, 0.16);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-pill: 99px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #F9FAFB;
+        --surface: #FFFFFF;
+        --surface-hover: #F3F4F6;
+        --line: #d2d2d4;
+        --text: #1A202C;
+        --text-2: #64748B;
+        --accent: #396fe4;
+        --accent-hover: #3364cd;
+        --accent-pressed: #2e59b6;
+        --focus-ring: #749aec;
+
+        --success: #38a169;
+        --success-bg: rgba(56, 161, 105, 0.14);
+        --warning: #d97706;
+        --warning-bg: rgba(217, 119, 6, 0.14);
+        --danger: #dc2626;
+        --danger-bg: rgba(220, 38, 38, 0.14);
+        --purple: #6b46c1;
+        --purple-bg: rgba(107, 70, 193, 0.14);
+        --gray-pill: #718096;
+        --gray-pill-bg: rgba(113, 128, 150, 0.14);
+      }
+    }
+
+    [data-theme="light"] {
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --surface-hover: #F3F4F6;
+      --line: #d2d2d4;
+      --text: #1A202C;
+      --text-2: #64748B;
+      --accent: #396fe4;
+      --accent-hover: #3364cd;
+      --accent-pressed: #2e59b6;
+      --focus-ring: #749aec;
+
+      --success: #38a169;
+      --success-bg: rgba(56, 161, 105, 0.14);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.14);
+      --purple: #6b46c1;
+      --purple-bg: rgba(107, 70, 193, 0.14);
+      --gray-pill: #718096;
+      --gray-pill-bg: rgba(113, 128, 150, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: none !important;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px 80px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Container: Exactly 960px max-width, no outer card, spacing scale: 8/16/24/40/48/64 */
+    .user-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 20px 80px;
+      }
+    }
+
+    /* 1. Header Row */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .username-title {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    /* Status Pill with icon + text scaled to match title */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.active { background: var(--success-bg); color: var(--success); border-color: rgba(72, 187, 120, 0.3); }
+    .status-pill.limited { background: var(--danger-bg); color: var(--danger); border-color: rgba(229, 62, 62, 0.3); }
+    .status-pill.expired { background: var(--warning-bg); color: var(--warning); border-color: rgba(245, 158, 11, 0.3); }
+    .status-pill.disabled { background: var(--gray-pill-bg); color: var(--gray-pill); border-color: rgba(160, 174, 192, 0.3); }
+    .status-pill.on_hold { background: var(--purple-bg); color: var(--purple); border-color: rgba(128, 90, 213, 0.3); }
+
+    .status-icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2px;
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Two-Option Language Switch [ RU | EN ] */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 10px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .lang-btn:focus-visible {
+      outline: none;
+    }
+
+    /* Square Theme Icon Button */
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2px;
+    }
+
+    /* Optional Alert Banner */
+    .alert-banner {
+      background: var(--surface);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 24px;
+    }
+    .alert-banner.warning { border-color: var(--warning); }
+    .alert-banner.danger { border-color: var(--danger); }
+
+    /* 2. Hero Section: Header to hero spacing 48px */
+    .hero-section {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    /* 64-72px semibold hero number */
+    .hero-num {
+      font-size: 70px;
+      font-weight: 600;
+      line-height: 1;
+      font-family: var(--font-mono);
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-num.warning { color: var(--warning); }
+    .hero-num.danger { color: var(--danger); }
+
+    .hero-unit {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+    }
+
+    /* 72px SVG Infinity symbol with stroke weight matching semibold number */
+    .hero-infinity-svg {
+      color: var(--text);
+      display: block;
+    }
+
+    .hero-progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--line);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .hero-progress-fill.warning { background: var(--warning); }
+    .hero-progress-fill.danger { background: var(--danger); }
+
+    /* Tight Block: Caption and Expiry line grouped with exactly 8px between lines */
+    .hero-info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hero-caption {
+      font-size: 16px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+
+    .hero-expiry-line {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .hero-expiry-line strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hero-expiry-line.warning, .hero-expiry-line.warning strong { color: var(--warning); }
+    .hero-expiry-line.danger, .hero-expiry-line.danger strong { color: var(--danger); }
+
+    @media (max-width: 768px) {
+      .hero-num {
+        font-size: 52px;
+      }
+      .hero-unit {
+        font-size: 20px;
+      }
+    }
+
+    /* 3. Connect Section: Hero block to connect row spacing 40px */
+    .connect-section {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .connect-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      background: var(--accent-pressed);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--text-2);
+      background: var(--surface-hover);
+    }
+
+    /* Primary CTA Button: 54px high, 16px text, min-width 280px */
+    .btn-hero-primary {
+      height: 54px;
+      padding: 0 24px;
+      font-size: 16px;
+      font-weight: 600;
+      min-width: 280px;
+      flex: 2;
+    }
+
+    /* Matching 54px height for Copy link and QR buttons */
+    .btn-hero-action {
+      height: 54px;
+      padding: 0 20px;
+      font-size: 15px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    /* Download app helper link (14px, styled as a real link) */
+    .download-hint-line {
+      font-size: 14px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .download-hint-link {
+      font-size: 14px;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.15s;
+    }
+    .download-hint-link:hover {
+      opacity: 0.85;
+    }
+
+    /* Bordered Link Input (Surface 1) */
+    .link-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      height: 42px;
+      padding: 0 6px 0 12px;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .link-box:focus-within {
+      border-color: var(--focus-ring);
+      outline: 2px solid var(--focus-ring);
+    }
+
+    .link-mono-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-square-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+    .icon-square-btn:hover { color: var(--text); }
+
+    /* Inline QR Panel (NOT a modal) */
+    .inline-qr-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+    }
+    .inline-qr-panel.open {
+      display: flex;
+    }
+
+    .qr-svg-holder {
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-svg-holder svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Collapsed Advanced Encrypted Link Row (14px, visible chevron) */
+    .advanced-row {
+      margin-top: 8px;
+    }
+
+    .advanced-summary {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .advanced-summary::-webkit-details-marker { display: none; }
+
+    .advanced-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+      color: var(--text-2);
+    }
+    details[open] .advanced-chevron {
+      transform: rotate(90deg);
+    }
+
+    .advanced-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .connect-row {
+        flex-direction: column;
+      }
+      .btn-hero-primary {
+        width: 100%;
+        position: sticky;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 90;
+      }
+      .btn-hero-action {
+        width: 100%;
+      }
+    }
+
+    /* 4. Other Apps: Connect row to apps list spacing 48px, plain list with 1px hairline dividers */
+    .apps-section {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .apps-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-heading-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Styled Toggle Switch (Surface 2) */
+    .switch-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      color: var(--text-2);
+      font-weight: 500;
+    }
+
+    .switch-ui {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+    }
+
+    .switch-ui input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--line);
+      transition: background-color 0.2s ease;
+      border-radius: 22px;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text);
+      transition: transform 0.2s ease;
+      border-radius: 50%;
+    }
+
+    .switch-ui input:checked + .switch-slider {
+      background-color: var(--accent);
+    }
+
+    .switch-ui input:checked + .switch-slider:before {
+      transform: translateX(16px);
+      background-color: #FFFFFF;
+    }
+
+    .apps-list-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 4px;
+    }
+
+    .app-row:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .app-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .app-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .app-platforms {
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    .btn-add-action {
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 84px;
+    }
+
+    /* 5. Setup Guide & Servers: Apps list to disclosure rows spacing 40px */
+    .disclosure-group {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .plain-disclosure {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .disclosure-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 4px;
+    }
+    .disclosure-summary::-webkit-details-marker { display: none; }
+
+    .disclosure-chevron {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+    details[open] .disclosure-chevron {
+      transform: rotate(180deg);
+    }
+
+    .disclosure-body {
+      padding: 4px 4px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Selectable Platform Switcher Cards (Surface 3) */
+    .selectable-cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .selectable-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .selectable-card:hover {
+      color: var(--text);
+      border-color: var(--text-2);
+    }
+
+    .selectable-card.selected {
+      border: 2px solid var(--accent);
+      color: var(--text);
+      padding: 7px 15px;
+    }
+
+    .check-indicator {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      display: none;
+    }
+    .selectable-card.selected .check-indicator {
+      display: inline-block;
+    }
+
+    .guide-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .guide-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Server Endpoints in Plain Disclosure */
+    .server-list-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .server-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .count-badge {
+      font-size: 13px;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text-2);
+    }
+
+    .proto-badge {
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text-2);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .server-name-mono {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    /* 6. Footer: Muted 13px, Hairline Above, 64px spacing above */
+    .page-footer {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-2);
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .page-footer a {
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s;
+    }
+    .page-footer a:hover, .page-footer a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sr-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Jinja2 Configuration Evaluation -->
+  {% set cfg = get_happ_config() if get_happ_config is defined and get_happ_config() else (get_marzban_classic_config() if get_marzban_classic_config is defined else {
+    "happ_use_crypt": true,
+    "happ_crypt_version": "crypt5",
+    "crypt_version": "crypt5",
+    "happ_provider_id": "",
+    "show_happ_crypt_button": true,
+    "show_client_buttons": true,
+    "show_node_links": true,
+    "show_apps_guide": true,
+    "show_qr_code": true,
+    "default_language": "ru",
+    "support_url": "https://t.me/",
+    "telegram_channel": "",
+    "custom_announcement": "",
+    "announcement_type": "info"
+  }) %}
+
+  {% set used = user.used_traffic or 0 %}
+  {% set limit = user.data_limit if user.data_limit else 0 %}
+  {% set is_unlimited = (limit == 0) %}
+  {% set remaining = [0, limit - used] | max if not is_unlimited else 0 %}
+  {% set percent = [((used / limit) * 100) | round(1), 100] | min if not is_unlimited else 0 %}
+  {% set is_limited = (user.status.value == 'limited') or (not is_unlimited and remaining <= 0) %}
+  {% set is_expired = (user.status.value == 'expired') %}
+  {% set is_disabled = (user.status.value == 'disabled') %}
+  {% set days_left = (((user.expire - now().timestamp()) // 86400) | int) if user.expire else none %}
+  {% set is_expiring_soon = (days_left is not none and days_left > 0 and days_left <= 7) %}
+  {% set is_low_traffic = (not is_unlimited and percent >= 80 and not is_limited) %}
+  {% set is_ru = (cfg.default_language == 'ru') %}
+
+  <!-- Compute Happ Crypt Link if available -->
+  {% set happ_ver = cfg.crypt_version if cfg.crypt_version is defined else (cfg.happ_crypt_version if cfg.happ_crypt_version is defined else 'crypt5') %}
+  {% set happ_pid = cfg.provider_id if cfg.provider_id is defined else (cfg.happ_provider_id if cfg.happ_provider_id is defined else '') %}
+  {% set happ_link = to_happ_crypt(request.url, happ_ver, happ_pid) if to_happ_crypt is defined else ('happ://add/' ~ request.url) %}
+
+  <div class="user-container">
+    <!-- 1. Header Row (Username, Scaled Status Pill, Segmented Language Switch & Theme) -->
+    <header class="header-row">
+      <div class="header-left">
+        <h1 class="username-title">{{ user.username }}</h1>
+
+        <!-- Status Pill with Icon + Word scaled to match title -->
+        <div class="status-pill {{ user.status.value }}">
+          {% if user.status.value == 'active' %}
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z" /></svg>
+          {% elif user.status.value == 'limited' %}
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+          {% elif user.status.value == 'expired' or user.status.value == 'on_hold' %}
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          {% else %}
+            <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636m12.728 12.728L5.636 5.636" /></svg>
+          {% endif %}
+
+          <span id="stText" data-status="{{ user.status.value }}">
+            {% if user.status.value == 'active' %}{{ 'Активен' if is_ru else 'Active' }}
+            {% elif user.status.value == 'limited' %}{{ 'Лимит' if is_ru else 'Limited' }}
+            {% elif user.status.value == 'expired' %}{{ 'Истёк' if is_ru else 'Expired' }}
+            {% elif user.status.value == 'disabled' %}{{ 'Отключен' if is_ru else 'Disabled' }}
+            {% elif user.status.value == 'on_hold' %}{{ 'В ожидании' if is_ru else 'On hold' }}
+            {% else %}{{ user.status.value }}{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Segmented RU/EN Switch + Theme Icon Button -->
+      <div class="header-controls">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn" id="langRuBtn" onclick="setLanguage('ru')">RU</button>
+          <button type="button" class="lang-btn" id="langEnBtn" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <button class="theme-btn" id="themeToggleBtn" title="Theme" aria-label="Toggle theme" onclick="toggleThemeMode()">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Optional Announcement Banner -->
+    {% if cfg.custom_announcement and cfg.custom_announcement | trim %}
+    <div class="alert-banner warning" id="customBanner">
+      <div>{{ cfg.custom_announcement }}</div>
+    </div>
+    {% endif %}
+
+    <!-- 2. Hero Section: Header to hero spacing 48px, no card, no border -->
+    <section class="hero-section">
+      {% if is_expired %}
+        <div class="hero-num danger" data-i18n="hero_expired_title">{{ 'Срок подписки истёк' if is_ru else 'Subscription expired' }}</div>
+        <div class="hero-info-block">
+          <div class="hero-caption" data-i18n="hero_expired_caption">{{ ('Истекла ' ~ (user.expire | datetime)) if is_ru else ('Expired on ' ~ (user.expire | datetime)) }}</div>
+        </div>
+      {% elif is_limited %}
+        <div class="hero-num danger" data-i18n="hero_limited_title">{{ 'Лимит трафика исчерпан' if is_ru else 'Traffic limit reached' }}</div>
+        <div class="hero-info-block">
+          <div class="hero-caption">{{ 'Использовано ' ~ (used | bytesformat) ~ ' из ' ~ (limit | bytesformat) if is_ru else 'Used ' ~ (used | bytesformat) ~ ' of ' ~ (limit | bytesformat) }}</div>
+        </div>
+      {% elif is_disabled %}
+        <div class="hero-num" style="color:var(--text-2);" data-i18n="hero_disabled_title">{{ 'Аккаунт отключен' if is_ru else 'Account disabled' }}</div>
+        <div class="hero-info-block">
+          <div class="hero-caption" data-i18n="contact_support">{{ 'Свяжитесь с поддержкой для активации' if is_ru else 'Contact support to reactivate' }}</div>
+        </div>
+      {% elif user.status.value == 'on_hold' %}
+        <div class="hero-num" style="color:var(--purple);" data-i18n="hero_onhold_title">{{ 'Подписка в ожидании' if is_ru else 'Subscription on hold' }}</div>
+        <div class="hero-info-block">
+          <div class="hero-caption" data-i18n="hero_onhold_caption">{{ 'Активируется при первом подключении' if is_ru else 'Starts on first connection' }}</div>
+        </div>
+      {% else %}
+        <!-- Active User Hero -->
+        {% if is_unlimited %}
+          <div class="hero-stat-row">
+            <!-- 72px tall SVG Infinity symbol with stroke weight matching semibold number -->
+            <svg class="hero-infinity-svg" viewBox="0 0 100 50" width="124" height="62" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" aria-label="Unlimited traffic">
+              <path d="M30,13 C18,13 11,19 11,25 C11,31 18,37 30,37 C42,37 51,25 57,19 C63,13 72,13 80,13 C89,13 97,19 97,25 C97,31 89,37 80,37 C68,37 59,25 53,19 C47,13 38,13 30,13 Z"/>
+            </svg>
+          </div>
+          <div class="hero-info-block">
+            <div class="hero-caption">
+              <span data-i18n="unlimited_traffic">{{ 'Безлимитный трафик' if is_ru else 'Unlimited traffic' }}</span> · <span data-i18n="used_prefix">{{ 'использовано' if is_ru else 'used' }}</span> {{ used | bytesformat }}
+            </div>
+            <div class="hero-expiry-line {{ 'danger' if is_expired else ('warning' if is_expiring_soon else '') }}" id="heroExpiryLine">
+              {% if not user.expire %}
+                <span data-i18n="no_expiration_line">До <strong>{{ 'бессрочно' if is_ru else 'No expiration' }}</strong></span>
+              {% elif days_left is not none and days_left > 0 %}
+                <span data-i18n="until_prefix">{{ 'До' if is_ru else 'Until' }}</span> <strong>{{ user.expire | datetime }}</strong> · <span data-i18n="days_left_fmt" data-days="{{ days_left }}">{{ ('осталось ' ~ days_left ~ ' дн.') if is_ru else (days_left ~ ' days left') }}</span>
+              {% elif days_left == 0 %}
+                <span data-i18n="until_prefix">{{ 'До' if is_ru else 'Until' }}</span> <strong>{{ user.expire | datetime }}</strong> · <span data-i18n="expires_today">{{ 'истекает сегодня' if is_ru else 'expires today' }}</span>
+              {% else %}
+                <span data-i18n="expired_on_line">{{ ('Истекла ' ~ (user.expire | datetime)) if is_ru else ('Expired on ' ~ (user.expire | datetime)) }}</span>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <div class="hero-label" data-i18n="remaining_label">{{ 'Осталось' if is_ru else 'Remaining' }}</div>
+          <div class="hero-stat-row">
+            {% set rem_parts = (remaining | bytesformat).split(' ') %}
+            <span class="hero-num {{ 'danger' if percent >= 95 else ('warning' if is_low_traffic else '') }}">{{ rem_parts[0] }}</span>
+            <span class="hero-unit">{{ rem_parts[1] if rem_parts | length > 1 else '' }}</span>
+          </div>
+
+          <!-- Thin Progress Bar (Fill = Remaining) -->
+          <div class="hero-progress-track" role="progressbar" aria-valuenow="{{ 100 - percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Remaining traffic">
+            <div class="hero-progress-fill {{ 'danger' if percent >= 95 else ('warning' if is_low_traffic else '') }}"
+                 style="width: {{ [0, 100 - percent] | max }}%;"></div>
+          </div>
+
+          <!-- Tight Block: Caption & Expiry line grouped with exactly 8px between lines -->
+          <div class="hero-info-block">
+            <div class="hero-caption">
+              {{ ('из ' ~ (limit | bytesformat) ~ ' · использовано ' ~ (used | bytesformat)) if is_ru else ('of ' ~ (limit | bytesformat) ~ ' · used ' ~ (used | bytesformat)) }}
+            </div>
+
+            <div class="hero-expiry-line {{ 'danger' if is_expired else ('warning' if is_expiring_soon else '') }}" id="heroExpiryLine">
+              {% if not user.expire %}
+                <span data-i18n="no_expiration_line">До <strong>{{ 'бессрочно' if is_ru else 'No expiration' }}</strong></span>
+              {% elif days_left is not none and days_left > 0 %}
+                <span data-i18n="until_prefix">{{ 'До' if is_ru else 'Until' }}</span> <strong>{{ user.expire | datetime }}</strong> · <span data-i18n="days_left_fmt" data-days="{{ days_left }}">{{ ('осталось ' ~ days_left ~ ' дн.') if is_ru else (days_left ~ ' days left') }}</span>
+              {% elif days_left == 0 %}
+                <span data-i18n="until_prefix">{{ 'До' if is_ru else 'Until' }}</span> <strong>{{ user.expire | datetime }}</strong> · <span data-i18n="expires_today">{{ 'истекает сегодня' if is_ru else 'expires today' }}</span>
+              {% else %}
+                <span data-i18n="expired_on_line">{{ ('Истекла ' ~ (user.expire | datetime)) if is_ru else ('Expired on ' ~ (user.expire | datetime)) }}</span>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <!-- 3. Connect Section: Hero block to connect row spacing 40px -->
+    <section class="connect-section">
+      <div class="connect-row">
+        <!-- One large primary CTA button (54px high, 16px text) -->
+        {% if is_disabled %}
+          {% if cfg.support_url %}
+          <a href="{{ cfg.support_url }}" class="btn btn-primary btn-hero-primary" target="_blank" data-i18n="contact_support">{{ 'Связаться с поддержкой' if is_ru else 'Contact Support' }}</a>
+          {% else %}
+          <button class="btn btn-primary btn-hero-primary" disabled data-i18n="account_disabled">{{ 'Аккаунт отключен' if is_ru else 'Account Disabled' }}</button>
+          {% endif %}
+        {% else %}
+          <a href="#" id="primaryConnectBtn" class="btn btn-primary btn-hero-primary">
+            <span id="primaryConnectText">{{ 'Добавить в Happ' if is_ru else 'Add to Happ' }}</span>
+          </a>
+        {% endif %}
+
+        <!-- Same row on desktop: Bordered Copy link and QR buttons (54px matching height) -->
+        <button class="btn btn-secondary btn-hero-action" id="copySubBtn" onclick="copySubscription()">
+          <span id="copySubText" data-i18n="copy_link">{{ 'Скопировать ссылку' if is_ru else 'Copy link' }}</span>
+        </button>
+
+        {% if cfg.show_qr_code %}
+        <button class="btn btn-secondary btn-hero-action" style="flex:0; min-width:80px;" id="qrToggleBtn" onclick="toggleInlineQr()">
+          <span data-i18n="qr">QR</span>
+        </button>
+        {% endif %}
+      </div>
+
+      <!-- Download app helper link (14px, accent color & underline) directly under button -->
+      <div class="download-hint-line" id="downloadHintWrap">
+        <a href="#" id="downloadHintLink" target="_blank" class="download-hint-link">
+          {{ 'Не установлено приложение? Скачать Happ' if is_ru else 'No app yet? Download Happ' }}
+        </a>
+      </div>
+
+      <!-- Bordered Subscription Link Input (Surface 1) -->
+      <div class="link-box">
+        <input type="text" id="subUrlInput" class="link-mono-input" value="{{ request.url }}" readonly aria-label="Subscription URL">
+        <button class="icon-square-btn" id="eyeMaskBtn" title="Mask/Unmask link" aria-label="Toggle URL masking" onclick="toggleMask()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+        </button>
+      </div>
+
+      <!-- Inline QR Panel (NOT a modal) -->
+      <div class="inline-qr-panel" id="inlineQrPanel">
+        <div class="qr-svg-holder" id="inlineQrContainer"></div>
+        <div style="font-size:13px; color:var(--text-2);" data-i18n="scan_with_camera">{{ 'Отсканируйте камерой в приложении' if is_ru else 'Scan with your mobile camera or client app' }}</div>
+        <button class="btn btn-secondary" style="height:34px; padding:0 14px; font-size:13px;" onclick="toggleInlineQr()" data-i18n="close">{{ 'Закрыть' if is_ru else 'Close' }}</button>
+      </div>
+
+      <!-- Collapsed Advanced Row for Encrypted Link (14px, visible chevron) -->
+      {% if cfg.happ_use_crypt %}
+      <details class="advanced-row">
+        <summary class="advanced-summary">
+          <svg class="advanced-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
+          <span data-i18n="advanced">{{ 'Дополнительно' if is_ru else 'Advanced' }}</span>
+        </summary>
+        <div class="advanced-content">
+          <input type="text" class="link-mono-input" style="border:1px solid var(--line); border-radius:var(--radius-sm); height:38px; padding:0 10px; background:var(--surface);" value="{{ happ_link }}" readonly id="cryptUrlField" aria-label="Encrypted Link">
+          <button class="btn btn-secondary" style="height:38px; padding:0 14px; font-size:13px;" id="copyCryptBtn" onclick="copyCryptLink()">
+            <span id="copyCryptText" data-i18n="copy">{{ 'Копировать' if is_ru else 'Copy' }}</span>
+          </button>
+        </div>
+      </details>
+      {% endif %}
+    </section>
+
+    <!-- 4. Other Apps: Connect row to apps list spacing 48px, plain list with 1px hairline dividers -->
+    {% if cfg.show_client_buttons %}
+    <section class="apps-section" id="appsSection">
+      <div class="apps-header-line">
+        <span class="section-heading-text" data-i18n="other_apps">{{ 'Другие приложения' if is_ru else 'Other applications' }}</span>
+
+        <!-- Styled Toggle Switch (Surface 2) -->
+        <label class="switch-toggle-wrap">
+          <span data-i18n="show_all_platforms">{{ 'Показать все платформы' if is_ru else 'Show all platforms' }}</span>
+          <span class="switch-ui">
+            <input type="checkbox" id="showAllPlatformsToggle" onchange="handlePlatformFilterToggle(this)">
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="apps-list-rows" id="appsListContainer">
+        <!-- Dynamically rendered plain rows -->
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- 5. Setup Guide & Servers: Apps list to disclosure rows spacing 40px -->
+    <div class="disclosure-group">
+      {% if cfg.show_apps_guide %}
+      <details class="plain-disclosure">
+        <summary class="disclosure-summary">
+          <span data-i18n="setup_guide">{{ 'Руководство по настройке' if is_ru else 'Setup Guide' }}</span>
+          <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </summary>
+
+        <div class="disclosure-body">
+          <!-- Selectable Cards Switcher (Surface 3) -->
+          <div class="selectable-cards-grid">
+            <div class="selectable-card" data-os="ios" onclick="selectGuideOs('ios')">
+              <svg class="check-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>iOS</span>
+            </div>
+            <div class="selectable-card" data-os="android" onclick="selectGuideOs('android')">
+              <svg class="check-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>Android</span>
+            </div>
+            <div class="selectable-card" data-os="windows" onclick="selectGuideOs('windows')">
+              <svg class="check-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>Windows</span>
+            </div>
+            <div class="selectable-card" data-os="macos" onclick="selectGuideOs('macos')">
+              <svg class="check-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>macOS</span>
+            </div>
+            <div class="selectable-card" data-os="linux" onclick="selectGuideOs('linux')">
+              <svg class="check-indicator" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              <span>Linux</span>
+            </div>
+          </div>
+
+          <!-- Exactly 3 Steps for Detected Platform -->
+          <div class="guide-step-list" id="guideStepList"></div>
+        </div>
+      </details>
+      {% endif %}
+
+      <!-- Connections List (Plain Disclosure Row, only if data exists) -->
+      {% if cfg.show_node_links and user.links and user.links | length > 0 %}
+      <details class="plain-disclosure">
+        <summary class="disclosure-summary">
+          <div>
+            <span data-i18n="server_endpoints">{{ 'Список подключений' if is_ru else 'Server Endpoints' }}</span>
+            <span class="count-badge">{{ user.links | length }}</span>
+          </div>
+          <svg class="disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+        </summary>
+
+        <div class="disclosure-body">
+          <div class="server-list-rows">
+            {% for link in user.links %}
+              {% set proto = link.split('://')[0] if '://' in link else 'proxy' %}
+              {% set name_part = link.split('#')[1] if '#' in link else ('Server ' ~ loop.index) %}
+              <div class="server-item-row">
+                <span class="proto-badge">{{ proto }}</span>
+                <span class="server-name-mono" title="{{ name_part }}">{{ name_part }}</span>
+                <button class="btn btn-secondary btn-add-action" style="height:32px; padding:0 12px; font-size:13px; min-width:auto;" onclick="copyRawText('{{ link }}')">
+                  <span data-i18n="copy">{{ 'Копировать' if is_ru else 'Copy' }}</span>
+                </button>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+
+    <!-- 6. Footer (Muted 13px, Hairline Above, 64px spacing above) -->
+    <footer class="page-footer">
+      <div>
+        <span id="footerUpdatedTime" data-i18n="updated_just_now">{{ 'Обновлено только что' if is_ru else 'Updated just now' }}</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px;">
+        {% if cfg.support_url %}
+        <a href="{{ cfg.support_url }}" target="_blank" data-i18n="support">{{ 'Поддержка' if is_ru else 'Support' }}</a>
+        {% endif %}
+        {% if cfg.telegram_channel %}
+        <a href="{{ cfg.telegram_channel }}" target="_blank" data-i18n="channel">{{ 'Канал' if is_ru else 'Channel' }}</a>
+        {% endif %}
+        <button class="theme-btn" style="width:28px; height:28px;" title="Refresh" aria-label="Refresh page" onclick="location.reload()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Screen-reader live region for copy confirmation -->
+  <div class="sr-live" aria-live="polite" id="copyLiveRegion"></div>
+
+  <script>
+    const RAW_URL = "{{ request.url }}";
+    const HAPP_CRYPT_LINK = "{{ happ_link }}";
+    const USER_EXPIRE_TS = {{ user.expire or 0 }};
+
+    const PLATFORM_CONFIG = {
+      ios: {
+        name: "iOS",
+        recommendedClient: "Happ",
+        primaryDeepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)),
+        primaryStoreUrl: "https://apps.apple.com/app/happ-proxy-utility/id6504287215",
+        apps: [
+          { name: "Happ", platforms: "iOS, iPadOS", deepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)) },
+          { name: "Streisand", platforms: "iOS, macOS", deepLink: "streisand://import/" + RAW_URL },
+          { name: "Sing-box", platforms: "iOS", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Shadowrocket", platforms: "iOS", deepLink: "shadowrocket://add/sub://" + encodeURIComponent(RAW_URL) }
+        ]
+      },
+      android: {
+        name: "Android",
+        recommendedClient: "Happ",
+        primaryDeepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)),
+        primaryStoreUrl: "https://play.google.com/store/apps/details?id=com.happproxy",
+        apps: [
+          { name: "Happ", platforms: "Android, TV", deepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)) },
+          { name: "v2rayNG", platforms: "Android", deepLink: "v2rayng://install-config?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Sing-box", platforms: "Android", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Hiddify", platforms: "Android", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) }
+        ]
+      },
+      windows: {
+        name: "Windows",
+        recommendedClient: "Happ",
+        primaryDeepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)),
+        primaryStoreUrl: "https://github.com/happ-proxy/happ-desktop/releases",
+        apps: [
+          { name: "Happ", platforms: "Windows", deepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)) },
+          { name: "Clash Verge Rev", platforms: "Windows", deepLink: "clash://install-config?url=" + encodeURIComponent(RAW_URL) },
+          { name: "v2rayN", platforms: "Windows", deepLink: "v2rayng://install-config?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Sing-box", platforms: "Windows", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) }
+        ]
+      },
+      macos: {
+        name: "macOS",
+        recommendedClient: "Happ",
+        primaryDeepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)),
+        primaryStoreUrl: "https://apps.apple.com/app/happ-proxy-utility/id6504287215",
+        apps: [
+          { name: "Happ", platforms: "macOS", deepLink: HAPP_CRYPT_LINK || ("happ://add/" + encodeURIComponent(RAW_URL)) },
+          { name: "Clash Verge Rev", platforms: "macOS", deepLink: "clash://install-config?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Streisand", platforms: "macOS", deepLink: "streisand://import/" + RAW_URL },
+          { name: "Sing-box", platforms: "macOS", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) }
+        ]
+      },
+      linux: {
+        name: "Linux",
+        recommendedClient: "Clash Verge Rev",
+        primaryDeepLink: "clash://install-config?url=" + encodeURIComponent(RAW_URL),
+        primaryStoreUrl: "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+        apps: [
+          { name: "Clash Verge Rev", platforms: "Linux", deepLink: "clash://install-config?url=" + encodeURIComponent(RAW_URL) },
+          { name: "Sing-box", platforms: "Linux", deepLink: "sing-box://import-remote-profile?url=" + encodeURIComponent(RAW_URL) }
+        ]
+      }
+    };
+
+    // 100% Complete Verified Bilingual Dictionaries
+    const DICT = {
+      ru: {
+        remaining_label: "Осталось",
+        unlimited_traffic: "Безлимитный трафик",
+        used_prefix: "использовано",
+        no_expiration: "Без ограничений по сроку",
+        no_expiration_line: "До бессрочно",
+        until_prefix: "До",
+        days_left_fmt: "осталось {d} дн.",
+        expires_today: "истекает сегодня",
+        expired_on: "Истекла {d}",
+        expired_on_line: "Истекла {d}",
+        hero_expired_title: "Срок подписки истёк",
+        hero_expired_caption: "Истекла {d}",
+        hero_limited_title: "Лимит трафика исчерпан",
+        hero_disabled_title: "Аккаунт отключен",
+        hero_onhold_title: "Подписка в ожидании",
+        hero_onhold_caption: "Активируется при первом подключении",
+        add_to_client: "Добавить в {c}",
+        copy_link: "Скопировать ссылку",
+        copied: "Скопировано",
+        copy: "Копировать",
+        qr: "QR",
+        no_app_hint: "Не установлено приложение? Скачать {client}",
+        advanced: "Дополнительно",
+        other_apps: "Другие приложения",
+        show_all_platforms: "Показать все платформы",
+        add: "Добавить",
+        setup_guide: "Руководство по настройке",
+        server_endpoints: "Список подключений",
+        support: "Поддержка",
+        channel: "Канал",
+        scan_with_camera: "Отсканируйте камерой в приложении",
+        close: "Закрыть",
+        contact_support: "Связаться с поддержкой",
+        account_disabled: "Аккаунт отключен",
+        updated_just_now: "Обновлено только что",
+        step1_title: "Установите {client}",
+        download_btn: "Скачать {client}",
+        step2_title: "Импортируйте профиль подписки",
+        step2_desc: "Нажмите кнопку «Добавить в {client}» выше или скопируйте ссылку",
+        step3_title: "Подключитесь к VPN",
+        step3_desc: "Включите переключатель в приложении и пользуйтесь свободным интернетом",
+        status_active: "Активен",
+        status_limited: "Лимит",
+        status_expired: "Истёк",
+        status_disabled: "Отключен",
+        status_on_hold: "В ожидании"
+      },
+      en: {
+        remaining_label: "Remaining",
+        unlimited_traffic: "Unlimited traffic",
+        used_prefix: "used",
+        no_expiration: "No expiration",
+        no_expiration_line: "Until No expiration",
+        until_prefix: "Until",
+        days_left_fmt: "{d} days left",
+        expires_today: "expires today",
+        expired_on: "Expired on {d}",
+        expired_on_line: "Expired on {d}",
+        hero_expired_title: "Subscription expired",
+        hero_expired_caption: "Expired on {d}",
+        hero_limited_title: "Traffic limit reached",
+        hero_disabled_title: "Account disabled",
+        hero_onhold_title: "Subscription on hold",
+        hero_onhold_caption: "Starts on first connection",
+        add_to_client: "Add to {c}",
+        copy_link: "Copy link",
+        copied: "Copied",
+        copy: "Copy",
+        qr: "QR",
+        no_app_hint: "No app yet? Download {client}",
+        advanced: "Advanced",
+        other_apps: "Other applications",
+        show_all_platforms: "Show all platforms",
+        add: "Add",
+        setup_guide: "Setup Guide",
+        server_endpoints: "Server Endpoints",
+        support: "Support",
+        channel: "Channel",
+        scan_with_camera: "Scan with your mobile camera or client app",
+        close: "Close",
+        contact_support: "Contact Support",
+        account_disabled: "Account Disabled",
+        updated_just_now: "Updated just now",
+        step1_title: "Install {client}",
+        download_btn: "Download {client}",
+        step2_title: "Import subscription profile",
+        step2_desc: "Tap «Add to {client}» above or copy subscription link",
+        step3_title: "Connect to VPN",
+        step3_desc: "Toggle connection switch in application and enjoy uncensored internet",
+        status_active: "Active",
+        status_limited: "Limited",
+        status_expired: "Expired",
+        status_disabled: "Disabled",
+        status_on_hold: "On hold"
+      }
+    };
+
+    let curLang = "ru";
+    let isMasked = true;
+    let detectedOs = "ios";
+    let selectedGuideOs = "ios";
+    let showAllPlatforms = false;
+
+    function tr(key, vars = {}) {
+      let val = (DICT[curLang] && DICT[curLang][key]) || DICT.en[key] || key;
+      for (const [k, v] of Object.entries(vars)) {
+        val = val.replace(new RegExp(`\\{${k}\\}`, "g"), v);
+      }
+      return val;
+    }
+
+    function initPage() {
+      // 1. Language init
+      const savedLang = localStorage.getItem("marzeta_sub_lang");
+      if (savedLang && (savedLang === "ru" || savedLang === "en")) {
+        curLang = savedLang;
+      } else {
+        const sys = (navigator.language || "").slice(0, 2).toLowerCase();
+        curLang = (sys === "ru" || sys === "uk" || sys === "be") ? "ru" : "en";
+      }
+      setLanguage(curLang);
+
+      // 2. Theme init
+      const savedTheme = localStorage.getItem("marzeta_sub_theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+      updateThemeIcon();
+
+      // 3. Detect Platform
+      const ua = navigator.userAgent;
+      if (/iPhone|iPad|iPod/i.test(ua)) detectedOs = "ios";
+      else if (/Android/i.test(ua)) detectedOs = "android";
+      else if (/Macintosh|Mac OS/i.test(ua)) detectedOs = "macos";
+      else if (/Windows/i.test(ua)) detectedOs = "windows";
+      else if (/Linux/i.test(ua)) detectedOs = "linux";
+      selectedGuideOs = detectedOs;
+
+      // 4. Setup Primary Connect & Download Hint
+      setupConnectBlock();
+
+      // 5. Setup Apps List (excluding recommended unless show all is on)
+      renderAppsList();
+
+      // 6. Setup Guide Platform Switcher
+      selectGuideOs(selectedGuideOs);
+
+      // 7. Initial URL Mask
+      renderMaskedUrl();
+    }
+
+    function setLanguage(lang) {
+      curLang = lang;
+      try { localStorage.setItem("marzeta_sub_lang", lang); } catch(e){}
+
+      const ruBtn = document.getElementById("langRuBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (ruBtn && enBtn) {
+        ruBtn.classList.toggle("active", lang === "ru");
+        enBtn.classList.toggle("active", lang === "en");
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (k) el.textContent = tr(k);
+      });
+
+      const st = document.getElementById("stText");
+      if (st) {
+        const raw = st.getAttribute("data-status");
+        if (raw && tr("status_" + raw)) st.textContent = tr("status_" + raw);
+      }
+
+      const expLine = document.getElementById("heroExpiryLine");
+      if (expLine) {
+        if (!USER_EXPIRE_TS) {
+          expLine.innerHTML = `<span>${tr("no_expiration_line")}</span>`;
+        } else {
+          const nowS = Date.now() / 1000;
+          const diffDays = Math.floor((USER_EXPIRE_TS - nowS) / 86400);
+          const dtStr = new Date(USER_EXPIRE_TS * 1000).toLocaleDateString(curLang === "ru" ? "ru-RU" : "en-US", { year: "numeric", month: "2-digit", day: "2-digit" });
+          if (diffDays > 0) {
+            expLine.innerHTML = `${tr("until_prefix")} <strong>${dtStr}</strong> · ${tr("days_left_fmt", { d: diffDays })}`;
+          } else if (diffDays === 0) {
+            expLine.innerHTML = `${tr("until_prefix")} <strong>${dtStr}</strong> · ${tr("expires_today")}`;
+          } else {
+            expLine.innerHTML = tr("expired_on_line", { d: dtStr });
+          }
+        }
+      }
+
+      setupConnectBlock();
+      renderAppsList();
+      renderGuideSteps();
+    }
+
+    function toggleThemeMode() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("marzeta_sub_theme", next); } catch(e){}
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const icon = document.getElementById("themeIcon");
+      if (cur === "light") {
+        icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+      } else {
+        icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />`;
+      }
+    }
+
+    function setupConnectBlock() {
+      const btn = document.getElementById("primaryConnectBtn");
+      const span = document.getElementById("primaryConnectText");
+      const hint = document.getElementById("downloadHintLink");
+      if (!btn || !span) return;
+
+      const p = PLATFORM_CONFIG[detectedOs];
+      if (p && p.recommendedClient && p.primaryDeepLink) {
+        btn.href = p.primaryDeepLink;
+        span.textContent = tr("add_to_client", { c: p.recommendedClient });
+        btn.onclick = null;
+        if (hint) {
+          hint.href = p.primaryStoreUrl || "#";
+          hint.textContent = tr("no_app_hint", { client: p.recommendedClient });
+          hint.parentElement.style.display = "block";
+        }
+      } else {
+        btn.href = "#";
+        span.textContent = tr("copy_link");
+        btn.onclick = (e) => { e.preventDefault(); copySubscription(); };
+        if (hint && hint.parentElement) hint.parentElement.style.display = "none";
+      }
+    }
+
+    function toggleMask() {
+      isMasked = !isMasked;
+      renderMaskedUrl();
+    }
+
+    function renderMaskedUrl() {
+      const inp = document.getElementById("subUrlInput");
+      if (!inp) return;
+      if (!isMasked) {
+        inp.value = RAW_URL;
+      } else {
+        if (RAW_URL.length > 28) {
+          const prefix = RAW_URL.substring(0, RAW_URL.lastIndexOf('/') + 1);
+          inp.value = prefix + "••••••••••••";
+        } else {
+          inp.value = "••••••••••••••••••••";
+        }
+      }
+    }
+
+    function copySubscription() {
+      copyRawText(RAW_URL);
+      const span = document.getElementById("copySubText");
+      if (span) {
+        const orig = span.textContent;
+        span.innerHTML = `<svg style="width:14px; height:14px; display:inline-block; vertical-align:-2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg> ${tr("copied")}`;
+        setTimeout(() => { span.textContent = orig; }, 1500);
+      }
+    }
+
+    function copyCryptLink() {
+      const field = document.getElementById("cryptUrlField");
+      const url = field ? field.value : HAPP_CRYPT_LINK;
+      copyRawText(url);
+      const span = document.getElementById("copyCryptText");
+      if (span) {
+        const orig = span.textContent;
+        span.innerHTML = `<svg style="width:14px; height:14px; display:inline-block; vertical-align:-2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg> ${tr("copied")}`;
+        setTimeout(() => { span.textContent = orig; }, 1500);
+      }
+    }
+
+    function copyRawText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => fbCopy(txt));
+      } else {
+        fbCopy(txt);
+      }
+      const live = document.getElementById("copyLiveRegion");
+      if (live) live.textContent = tr("copied");
+    }
+
+    function fbCopy(txt) {
+      const el = document.createElement("textarea");
+      el.value = txt;
+      el.style.position = "fixed";
+      el.style.left = "-9999px";
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(el);
+    }
+
+    function toggleInlineQr() {
+      const p = document.getElementById("inlineQrPanel");
+      if (!p) return;
+      const isOpen = p.classList.contains("open");
+      if (isOpen) {
+        p.classList.remove("open");
+      } else {
+        const c = document.getElementById("inlineQrContainer");
+        c.innerHTML = genQrSvg(RAW_URL);
+        p.classList.add("open");
+      }
+    }
+
+    function handlePlatformFilterToggle(cb) {
+      showAllPlatforms = cb.checked;
+      renderAppsList();
+    }
+
+    function renderAppsList() {
+      const container = document.getElementById("appsListContainer");
+      if (!container) return;
+
+      const currentPlatformData = PLATFORM_CONFIG[detectedOs] || PLATFORM_CONFIG.ios;
+      const recommended = (currentPlatformData.recommendedClient || "").toLowerCase();
+
+      let list = [];
+      if (showAllPlatforms) {
+        const seen = new Set();
+        for (const [osKey, osData] of Object.entries(PLATFORM_CONFIG)) {
+          for (const app of osData.apps) {
+            if (!seen.has(app.name)) {
+              seen.add(app.name);
+              list.push(app);
+            }
+          }
+        }
+      } else {
+        // Exclude recommended client from "Other apps" list!
+        list = currentPlatformData.apps.filter(app => app.name.toLowerCase() !== recommended);
+      }
+
+      if (list.length === 0) {
+        container.style.display = "none";
+      } else {
+        container.style.display = "flex";
+        container.innerHTML = list.map(app => `
+          <div class="app-row">
+            <div class="app-row-left">
+              <span class="app-name">${app.name}</span>
+              ${showAllPlatforms ? `<span class="app-platforms">${app.platforms}</span>` : ''}
+            </div>
+            <a href="${app.deepLink}" class="btn btn-secondary btn-add-action">${tr("add")}</a>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectGuideOs(os) {
+      selectedGuideOs = os;
+      document.querySelectorAll(".selectable-card").forEach(c => {
+        c.classList.toggle("selected", c.getAttribute("data-os") === os);
+      });
+      renderGuideSteps();
+    }
+
+    function renderGuideSteps() {
+      const box = document.getElementById("guideStepList");
+      if (!box) return;
+
+      const p = PLATFORM_CONFIG[selectedGuideOs] || PLATFORM_CONFIG.ios;
+      const clientName = p.recommendedClient || "Happ";
+      const storeUrl = p.primaryStoreUrl || "#";
+
+      box.innerHTML = `
+        <div class="guide-step-row">
+          <div class="step-badge">1</div>
+          <div>
+            <div style="font-weight:600; color:var(--text);">${tr("step1_title", { client: clientName })}</div>
+            <div style="margin-top:8px;">
+              <a href="${storeUrl}" target="_blank" class="btn btn-secondary" style="height:38px; padding:0 14px; font-size:13px;">${tr("download_btn", { client: clientName })}</a>
+            </div>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <div class="step-badge">2</div>
+          <div>
+            <div style="font-weight:600; color:var(--text);">${tr("step2_title")}</div>
+            <div style="font-size:14px; color:var(--text-2); margin-top:2px;">${tr("step2_desc", { client: clientName })}</div>
+          </div>
+        </div>
+        <div class="guide-step-row">
+          <div class="step-badge">3</div>
+          <div>
+            <div style="font-weight:600; color:var(--text);">${tr("step3_title")}</div>
+            <div style="font-size:14px; color:var(--text-2); margin-top:2px;">${tr("step3_desc")}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Zero-dependency pure SVG QR generator
+    function genQrSvg(text) {
+      try {
+        const m = buildQr(text);
+        const sz = m.length;
+        let rects = "";
+        for (let r = 0; r < sz; r++) {
+          for (let c = 0; c < sz; c++) {
+            if (m[r][c]) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0A0A0A"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="${sz}" height="${sz}" fill="#FFFFFF"/>
+          ${rects}
+        </svg>`;
+      } catch (e) {
+        return `<div style="color:#000; font-size:11px; text-align:center;">QR Error</div>`;
+      }
+    }
+
+    function buildQr(text) {
+      const data = new TextEncoder().encode(text);
+      const len = data.length;
+      const ver = len <= 14 ? 1 : len <= 26 ? 2 : len <= 42 ? 3 : len <= 62 ? 4 : len <= 84 ? 5 : len <= 106 ? 6 : len <= 122 ? 7 : len <= 152 ? 8 : 9;
+      const sz = 17 + ver * 4;
+      const m = Array.from({ length: sz }, () => Array(sz).fill(false));
+      const res = Array.from({ length: sz }, () => Array(sz).fill(false));
+
+      const addFinder = (R, C) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const y = R + r, x = C + c;
+            if (y >= 0 && y < sz && x >= 0 && x < sz) {
+              m[y][x] = (!r || r === 6 || !c || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              res[y][x] = true;
+            }
+          }
+        }
+      };
+      addFinder(0, 0);
+      addFinder(0, sz - 7);
+      addFinder(sz - 7, 0);
+
+      if (ver >= 2) {
+        const pos = ver === 2 ? 18 : ver === 3 ? 22 : ver === 4 ? 26 : ver === 5 ? 30 : ver === 6 ? 34 : ver === 7 ? 22 : ver === 8 ? 24 : 26;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            m[pos + r][pos + c] = (Math.max(Math.abs(r), Math.abs(c)) !== 1);
+            res[pos + r][pos + c] = true;
+          }
+        }
+      }
+
+      for (let i = 8; i < sz - 8; i++) {
+        m[6][i] = m[i][6] = !(i % 2);
+        res[6][i] = res[i][6] = true;
+      }
+      m[sz - 8][8] = true; res[sz - 8][8] = true;
+
+      for (let i = 0; i < 9; i++) res[8][i] = res[i][8] = res[8][sz - 1 - i] = res[sz - 1 - i][8] = true;
+
+      const bits = [0, 1, 0, 0];
+      for (let i = 7; i >= 0; i--) bits.push((len >> i) & 1);
+      for (let i = 0; i < len; i++) {
+        for (let j = 7; j >= 0; j--) bits.push((data[i] >> j) & 1);
+      }
+      for (let i = 0; i < 4 && bits.length < sz * sz; i++) bits.push(0);
+
+      let bIdx = 0, upward = true;
+      for (let right = sz - 1; right > 0; right -= 2) {
+        if (right === 6) right--;
+        for (let i = 0; i < sz; i++) {
+          const row = upward ? sz - 1 - i : i;
+          for (let c = right; c > right - 2; c--) {
+            if (!res[row][c]) {
+              const bit = bIdx < bits.length ? bits[bIdx++] : 0;
+              m[row][c] = ((row + c) % 2) ? !bit : !!bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmt = "111011111000100";
+      for (let i = 0; i < 15; i++) {
+        const val = fmt[i] === "1";
+        if (i < 6) m[8][i] = val;
+        else if (i < 8) m[8][i + 1] = val;
+        else if (i === 8) m[7][8] = val;
+        else m[14 - i][8] = val;
+
+        if (i < 8) m[sz - 1 - i][8] = val;
+        else m[8][sz - 15 + i] = val;
+      }
+
+      return m;
+    }
+
+    document.addEventListener("DOMContentLoaded", initPage);
+  </script>
+</body>
+</html>

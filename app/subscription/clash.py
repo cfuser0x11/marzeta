@@ -39,8 +39,6 @@ class ClashConfiguration(object):
         except TemplateNotFound:
             self.settings = {}
 
-        del user_agent_data
-
     def render(self, reverse=False):
         if reverse:
             self.data['proxies'].reverse()
@@ -92,7 +90,7 @@ class ClashConfiguration(object):
         if random_user_agent:
             if "headers" not in config:
                 config["headers"] = {}
-            config["header"]["User-Agent"] = choice(self.user_agent_list)
+            config["headers"]["User-Agent"] = choice(self.user_agent_list)
 
         return config
 
@@ -390,6 +388,18 @@ class ClashMetaConfiguration(ClashConfiguration):
         elif inbound['protocol'] == 'shadowsocks':
             node['password'] = settings['password']
             node['cipher'] = settings['method']
+
+        elif inbound['protocol'] in ('hysteria', 'hysteria2'):
+            node['type'] = 'hysteria2'
+            node['password'] = settings.get('password') or settings.get('auth', '')
+            if inbound.get('sni'):
+                node['sni'] = inbound['sni']
+            if inbound.get('ais'):
+                node['skip-cert-verify'] = True
+            if inbound.get('alpn'):
+                node['alpn'] = [inbound.get('alpn')] if isinstance(inbound.get('alpn'), str) else inbound.get('alpn')
+            else:
+                node['alpn'] = ['h3']
 
         else:
             return

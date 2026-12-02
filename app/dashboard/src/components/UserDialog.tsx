@@ -40,11 +40,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { resetStrategy } from "constants/UserSettings";
 import { FilterUsageType, useDashboard } from "contexts/DashboardContext";
 import dayjs from "dayjs";
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import ReactDatePicker from "react-datepicker";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useQuery, useQueryClient } from "react-query";
+import { fetch } from "service/http";
 import {
   ProxyKeys,
   ProxyType,
@@ -122,6 +124,7 @@ const getDefaultValues = (): FormType => {
       vmess: { id: "" },
       trojan: { password: "" },
       shadowsocks: { password: "", method: "chacha20-ietf-poly1305" },
+      hysteria2: { password: "" },
     },
   };
 };
@@ -162,6 +165,7 @@ const baseSchema = {
       deleteIfEmpty(ins.trojan, "password");
       deleteIfEmpty(ins.shadowsocks, "password");
       deleteIfEmpty(ins.shadowsocks, "method");
+      deleteIfEmpty(ins.hysteria2, "password");
       return ins;
     }),
   data_limit: z
@@ -232,6 +236,35 @@ export const UserDialog: FC<UserDialogProps> = () => {
   const { t, i18n } = useTranslation();
 
   const { colorMode } = useColorMode();
+  const queryClient = useQueryClient();
+
+  const { data: pluginsList } = useQuery(
+    "all-plugins-list",
+    () => fetch("/plugins"),
+    {
+      staleTime: 2000,
+      refetchOnWindowFocus: true,
+    }
+  );
+
+  useEffect(() => {
+    const handleUpdate = () => {
+      queryClient.invalidateQueries("all-plugins-list");
+    };
+    window.addEventListener("plugins-updated", handleUpdate);
+    return () => window.removeEventListener("plugins-updated", handleUpdate);
+  }, [queryClient]);
+
+  const happPlugin = useMemo(() => {
+    const list: any[] = (pluginsList as any[]) || [];
+    return list.find((p) => p.id === "happ" && p.enabled);
+  }, [pluginsList]);
+
+  const isHappDeviceLimitActive = Boolean(happPlugin);
+  const defaultDeviceLimit = (happPlugin?.settings as any[])?.find((s) => s.key === "default_device_limit")?.default ?? 2;
+
+  const [deviceLimitInput, setDeviceLimitInput] = useState<string>("");
+  const [userDeviceStats, setUserDeviceStats] = useState<{ count: number; limit: number } | null>(null);
 
   const [usageVisible, setUsageVisible] = useState(false);
   const handleUsageToggle = () => {
@@ -281,8 +314,29 @@ export const UserDialog: FC<UserDialogProps> = () => {
       fetchUsageWithFilter({
         start: dayjs().utc().subtract(30, "day").format("YYYY-MM-DDTHH:00:00"),
       });
+
+      if (isHappDeviceLimitActive) {
+        fetch(`/plugins/happ/devices/${encodeURIComponent(editingUser.username)}`)
+          .then((res: any) => {
+            if (res) {
+              setUserDeviceStats({ count: res.count, limit: res.device_limit });
+              setDeviceLimitInput(
+                res.device_limit !== undefined && res.device_limit !== null
+                  ? String(res.device_limit)
+                  : ""
+              );
+            }
+          })
+          .catch(() => {
+            setUserDeviceStats(null);
+            setDeviceLimitInput("");
+          });
+      }
+    } else {
+      setDeviceLimitInput("");
+      setUserDeviceStats(null);
     }
-  }, [editingUser]);
+  }, [editingUser, isHappDeviceLimitActive]);
 
   const submit = (values: FormType) => {
     setLoading(true);
@@ -309,7 +363,29 @@ export const UserDialog: FC<UserDialogProps> = () => {
     };
 
     methods[method](body)
-      .then(() => {
+      .then(async () => {
+        if (isHappDeviceLimitActive && deviceLimitInput !== "") {
+          const parsed = parseInt(deviceLimitInput);
+          if (!isNaN(parsed) && parsed >= 0) {
+            try {
+              await fetch(`/plugins/happ/devices/${encodeURIComponent(values.username)}/limit`, {
+                method: "PUT",
+                body: { limit: parsed },
+              });
+            } catch (e) {
+              // ignore
+            }
+          }
+        } else if (isHappDeviceLimitActive && isEditing && deviceLimitInput === "") {
+          try {
+            await fetch(`/plugins/happ/devices/${encodeURIComponent(values.username)}/limit`, {
+              method: "PUT",
+              body: { limit: null },
+            });
+          } catch (e) {
+            // ignore
+          }
+        }
         toast({
           title: t(
             isEditing ? "userDialog.userEdited" : "userDialog.userCreated",
@@ -350,6 +426,8 @@ export const UserDialog: FC<UserDialogProps> = () => {
     setError(null);
     setUsageVisible(false);
     setUsageFilter("1m");
+    setDeviceLimitInput("");
+    setUserDeviceStats(null);
   };
 
   const handleResetUsage = () => {
@@ -583,6 +661,29 @@ export const UserDialog: FC<UserDialogProps> = () => {
                         </FormControl>
                       </Collapse>
 
+                      {isHappDeviceLimitActive && (
+                        <FormControl mb={"10px"}>
+                          <FormLabel display="flex" justifyContent="space-between" alignItems="center">
+                            <span>{t("userDialog.deviceLimit", "Device Limit")}</span>
+                            {userDeviceStats && isEditing && (
+                              <Text as="span" fontSize="xs" fontWeight="normal" color="gray.500">
+                                {userDeviceStats.count} / {userDeviceStats.limit || "∞"} active
+                              </Text>
+                            )}
+                          </FormLabel>
+                          <Input
+                            type="number"
+                            size="sm"
+                            borderRadius="6px"
+                            placeholder={String(defaultDeviceLimit)}
+                            min={0}
+                            value={deviceLimitInput}
+                            onChange={(e) => setDeviceLimitInput(e.target.value)}
+                            disabled={disabled}
+                          />
+                        </FormControl>
+                      )}
+
                       <FormControl mb={"10px"}>
                         <FormLabel>
                           {isOnHold
@@ -628,7 +729,6 @@ export const UserDialog: FC<UserDialogProps> = () => {
                               function createDateAsUTC(num: number) {
                                 return dayjs(
                                   dayjs(num * 1000).utc()
-                                  // .format("MMMM D, YYYY") // exception with: dayjs.locale(lng);
                                 ).toDate();
                               }
                               const { status, time } = relativeExpiryDate(
@@ -698,7 +798,10 @@ export const UserDialog: FC<UserDialogProps> = () => {
                         isInvalid={!!form.formState.errors.note}
                       >
                         <FormLabel>{t("userDialog.note")}</FormLabel>
-                        <Textarea {...form.register("note")} />
+                        <Textarea
+                          height={{ base: "auto", md: "120px" }}
+                          {...form.register("note")}
+                        />
                         <FormErrorMessage>
                           {form.formState.errors?.note?.message}
                         </FormErrorMessage>
@@ -744,6 +847,10 @@ export const UserDialog: FC<UserDialogProps> = () => {
                               {
                                 title: "shadowsocks",
                                 description: t("userDialog.shadowsocksDesc"),
+                              },
+                              {
+                                title: "hysteria2",
+                                description: t("userDialog.hysteria2Desc"),
                               },
                             ]}
                             disabled={disabled}

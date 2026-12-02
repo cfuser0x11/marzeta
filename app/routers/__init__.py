@@ -8,6 +8,8 @@ from . import (
     user_template, 
     user,
     home,
+    plugins,
+    marzeta_settings,
 )
 
 api_router = APIRouter()
@@ -21,6 +23,8 @@ routers = [
     user_template.router,
     user.router,
     home.router,
+    plugins.router,
+    marzeta_settings.router,
 ]
 
 for router in routers:

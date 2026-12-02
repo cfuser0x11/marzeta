@@ -121,3 +121,42 @@ class Stats(XRayBase):
             if stat.link == 'downlink':
                 downlink = stat.value
         return OutboundStatsResponse(tag=tag, uplink=uplink, downlink=downlink)
+
+    def get_all_online_users(self, timeout: int = None) -> typing.List[str]:
+        try:
+            raw_response = self._channel.unary_unary(
+                '/xray.app.stats.command.StatsService/GetAllOnlineUsers',
+                request_serializer=lambda x: b'',
+                response_deserializer=lambda x: x,
+            )(b'', timeout=timeout)
+
+            users = []
+            idx = 0
+            raw_len = len(raw_response)
+            while idx < raw_len:
+                tag_byte = raw_response[idx]
+                idx += 1
+                wire_type = tag_byte & 7
+                if wire_type == 2:
+                    length = 0
+                    shift = 0
+                    while idx < raw_len:
+                        b = raw_response[idx]
+                        idx += 1
+                        length |= (b & 0x7F) << shift
+                        if not (b & 0x80):
+                            break
+                        shift += 7
+                    val = raw_response[idx:idx + length]
+                    idx += length
+                    try:
+                        user_str = val.decode('utf-8')
+                        if user_str:
+                            users.append(user_str)
+                    except Exception:
+                        pass
+                else:
+                    break
+            return users
+        except Exception:
+            return []

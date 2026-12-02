@@ -52,7 +52,7 @@ const InboundCard: FC<
     <Box as="label">
       <input {...inputProps} />
       <Box
-        w="fll"
+        w="full"
         position="relative"
         {...htmlProps}
         cursor="pointer"
@@ -221,7 +221,7 @@ const RadioCard: FC<
         )}
         <input {...inputProps} />
         <Box
-          w="fll"
+          w="full"
           position="relative"
           {...htmlProps}
           borderRadius="md"
@@ -445,6 +445,24 @@ const RadioCard: FC<
                     </option>
                   ))}
                 </Select>
+              </FormControl>
+            </VStack>
+          )}
+          {title === "hysteria2" && isSelected && (
+            <VStack alignItems="flex-start" w="full">
+              <FormControl height="66px">
+                <Text fontSize="sm" pb={1}>
+                  {t("password")}
+                </Text>
+                <Input
+                  fontSize="xs"
+                  size="sm"
+                  borderRadius="6px"
+                  pl={2}
+                  pr={2}
+                  placeholder={t("userDialog.generatedByDefault")}
+                  {...form.register("proxies.hysteria2.password")}
+                />
               </FormControl>
             </VStack>
           )}

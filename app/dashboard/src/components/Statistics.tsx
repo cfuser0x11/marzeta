@@ -1,4 +1,4 @@
-import { Box, BoxProps, Card, chakra, HStack, Text } from "@chakra-ui/react";
+import { Box, BoxProps, Card, chakra, HStack, SimpleGrid, Text } from "@chakra-ui/react";
 import {
   ChartBarIcon,
   ChartPieIcon,
@@ -51,7 +51,9 @@ const StatisticCard: FC<PropsWithChildren<StatisticCardProps>> = ({
 }) => {
   return (
     <Card
-      p={6}
+      px={{ base: 3, sm: 4, xl: 6 }}
+      py={5}
+      h="88px"
       borderWidth="1px"
       borderColor="light-border"
       bg="#F9FAFB"
@@ -61,12 +63,15 @@ const StatisticCard: FC<PropsWithChildren<StatisticCardProps>> = ({
       borderRadius="12px"
       width="full"
       display="flex"
-      justifyContent="space-between"
       flexDirection="row"
+      justifyContent="space-between"
+      alignItems="center"
+      columnGap={{ base: 2, sm: 3, xl: 4 }}
     >
-      <HStack alignItems="center" columnGap="4">
+      <HStack alignItems="center" columnGap={{ base: 2.5, sm: 3, xl: 4 }} minW="fit-content">
         <Box
-          p="2"
+          p={{ base: 1.5, sm: 2 }}
+          flexShrink={0}
           position="relative"
           color="white"
           _before={{
@@ -105,12 +110,23 @@ const StatisticCard: FC<PropsWithChildren<StatisticCardProps>> = ({
           }}
           fontWeight="medium"
           textTransform="capitalize"
-          fontSize="sm"
+          fontSize={{ base: "sm", sm: "md", lg: "sm", xl: "md" }}
+          whiteSpace="nowrap"
         >
           {title}
         </Text>
       </HStack>
-      <Box fontSize="3xl" fontWeight="semibold" mt="2">
+      <Box
+        fontSize={{
+          base: "clamp(1.25rem, 5vw, 1.875rem)",
+          lg: "clamp(1.35rem, 1.8vw, 1.875rem)",
+          "2xl": "3xl",
+        }}
+        fontWeight="semibold"
+        lineHeight="1"
+        whiteSpace="nowrap"
+        flexShrink={0}
+      >
         {content}
       </Box>
     </Card>
@@ -130,27 +146,31 @@ export const Statistics: FC<BoxProps> = (props) => {
   });
   const { t } = useTranslation();
   return (
-    <HStack
-      justifyContent="space-between"
-      gap={0}
-      columnGap={{ lg: 4, md: 0 }}
-      rowGap={{ lg: 0, base: 4 }}
-      display="flex"
-      flexDirection={{ lg: "row", base: "column" }}
+    <SimpleGrid
+      columns={{ base: 1, lg: 3 }}
+      spacing={4}
+      w="full"
+      alignItems="stretch"
       {...props}
     >
       <StatisticCard
         title={t("activeUsers")}
         content={
           systemData && (
-            <HStack alignItems="flex-end">
+            <HStack alignItems="baseline" spacing={1} whiteSpace="nowrap">
               <Text>{numberWithCommas(systemData.users_active)}</Text>
               <Text
                 fontWeight="normal"
-                fontSize="lg"
+                fontSize={{
+                  base: "clamp(0.75rem, 3vw, 1rem)",
+                  lg: "clamp(0.75rem, 1vw, 1.125rem)",
+                  "2xl": "lg",
+                }}
                 as="span"
                 display="inline-block"
-                pb="5px"
+                pb="2px"
+                whiteSpace="nowrap"
+                opacity={0.85}
               >
                 / {numberWithCommas(systemData.total_user)}
               </Text>
@@ -162,9 +182,12 @@ export const Statistics: FC<BoxProps> = (props) => {
       <StatisticCard
         title={t("dataUsage")}
         content={
-          systemData &&
-          formatBytes(
-            systemData.incoming_bandwidth + systemData.outgoing_bandwidth
+          systemData && (
+            <Text whiteSpace="nowrap">
+              {formatBytes(
+                systemData.incoming_bandwidth + systemData.outgoing_bandwidth
+              )}
+            </Text>
           )
         }
         icon={<NetworkIcon />}
@@ -173,14 +196,20 @@ export const Statistics: FC<BoxProps> = (props) => {
         title={t("memoryUsage")}
         content={
           systemData && (
-            <HStack alignItems="flex-end">
+            <HStack alignItems="baseline" spacing={1} whiteSpace="nowrap">
               <Text>{formatBytes(systemData.mem_used, 1, true)[0]}</Text>
               <Text
                 fontWeight="normal"
-                fontSize="lg"
+                fontSize={{
+                  base: "clamp(0.65rem, 2.6vw, 0.95rem)",
+                  lg: "clamp(0.68rem, 0.9vw, 1.125rem)",
+                  "2xl": "lg",
+                }}
                 as="span"
                 display="inline-block"
-                pb="5px"
+                pb="2px"
+                whiteSpace="nowrap"
+                opacity={0.85}
               >
                 {formatBytes(systemData.mem_used, 1, true)[1]} /{" "}
                 {formatBytes(systemData.mem_total, 1)}
@@ -190,6 +219,6 @@ export const Statistics: FC<BoxProps> = (props) => {
         }
         icon={<MemoryIcon />}
       />
-    </HStack>
+    </SimpleGrid>
   );
 };

@@ -23,11 +23,30 @@ export const theme = extendTheme({
     },
   },
   components: {
+    Menu: {
+      baseStyle: {
+        item: {
+          _hover: {
+            bg: "whiteAlpha.200",
+            _light: {
+              bg: "gray.100",
+            },
+          },
+          _focus: {
+            bg: "whiteAlpha.200",
+            _light: {
+              bg: "gray.100",
+            },
+          },
+        },
+      },
+    },
     Alert: {
       baseStyle: {
         container: {
           borderRadius: "6px",
           fontSize: "sm",
+          alignItems: "center",
         },
       },
     },

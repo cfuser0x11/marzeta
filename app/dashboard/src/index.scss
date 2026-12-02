@@ -284,3 +284,32 @@ table thead {
   justify-content: start;
   gap: .7rem;
 }
+
+// Vertically center toast close button
+.chakra-toast .chakra-alert,
+div[role="status"] .chakra-alert {
+  align-items: center !important;
+
+  button[aria-label="Close"],
+  button[aria-label="close"],
+  .chakra-close-button,
+  button {
+    position: absolute !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    right: 8px !important;
+    inset-inline-end: 8px !important;
+  }
+}
+
+.chakra-alert button[aria-label="Close"],
+.chakra-alert button[aria-label="close"] {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  right: 8px !important;
+  inset-inline-end: 8px !important;
+}
+

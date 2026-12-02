@@ -24,6 +24,7 @@ import {
   Tooltip,
   Tr,
   useBreakpointValue,
+  useToast,
   VStack,
 } from "@chakra-ui/react";
 import {
@@ -31,6 +32,7 @@ import {
   ChevronDownIcon,
   ClipboardIcon,
   LinkIcon,
+  LockClosedIcon,
   PencilIcon,
   QrCodeIcon,
 } from "@heroicons/react/24/outline";
@@ -39,9 +41,11 @@ import classNames from "classnames";
 import { resetStrategy, statusColors } from "constants/UserSettings";
 import { useDashboard } from "contexts/DashboardContext";
 import { t } from "i18next";
-import { FC, Fragment, useEffect, useState } from "react";
+import { FC, Fragment, useEffect, useMemo, useState } from "react";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { useTranslation } from "react-i18next";
+import { useQuery, useQueryClient } from "react-query";
+import { fetch } from "service/http";
 import { User } from "types/User";
 import { formatBytes } from "utils/formatByte";
 import { OnlineBadge } from "./OnlineBadge";
@@ -67,6 +71,7 @@ const CopyIcon = chakra(ClipboardIcon, iconProps);
 const AccordionArrowIcon = chakra(ChevronDownIcon, iconProps);
 const CopiedIcon = chakra(CheckIcon, iconProps);
 const SubscriptionLinkIcon = chakra(LinkIcon, iconProps);
+const CryptLinkIcon = chakra(LockClosedIcon, iconProps);
 const QRIcon = chakra(QrCodeIcon, iconProps);
 const EditIcon = chakra(PencilIcon, iconProps);
 const SortIcon = chakra(ChevronDownIcon, {
@@ -206,10 +211,14 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
   useEffect(() => {
     const calcTop = () => {
       const el = document.querySelectorAll("#filters")[0] as HTMLElement;
-      setTop(`${el.offsetHeight}px`);
+      if (el) {
+        const h = `${el.offsetHeight}px`;
+        setTop((prev) => (prev !== h ? h : prev));
+      }
     };
-    window.addEventListener("scroll", calcTop);
-    () => window.removeEventListener("scroll", calcTop);
+    calcTop();
+    window.addEventListener("resize", calcTop);
+    return () => window.removeEventListener("resize", calcTop);
   }, []);
 
   const isFiltered = users.length !== totalUsers.total;
@@ -290,7 +299,7 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                     {filters.status ? ": " + filters.status : ""}
                   </Text>
                   <Select
-                    value={filters.sort}
+                    value={filters.status || ""}
                     fontSize="xs"
                     fontWeight="extrabold"
                     textTransform="uppercase"
@@ -340,14 +349,21 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
           <Tbody>
             {!useTable &&
               users?.map((user, i) => {
+                const isLast = i === users.length - 1;
+                const isOpen = selectedRow === i;
+
                 return (
                   <Fragment key={user.username}>
                     <Tr
+                      className={classNames("interactive", {
+                        "last-row": isLast && !isOpen,
+                      })}
                       onClick={toggleAccordion.bind(null, i)}
                       cursor="pointer"
                     >
                       <Td
-                        borderBottom={0}
+                        borderBottom={isOpen ? 0 : undefined}
+                        borderBottomLeftRadius={isLast && !isOpen ? "8px" : undefined}
                         minW="100px"
                         pl={4}
                         pr={4}
@@ -358,7 +374,12 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                           <Text isTruncated>{user.username}</Text>
                         </div>
                       </Td>
-                      <Td borderBottom={0} minW="50px" pl={0} pr={0}>
+                      <Td
+                        borderBottom={isOpen ? 0 : undefined}
+                        minW="50px"
+                        pl={0}
+                        pr={0}
+                      >
                         <StatusBadge
                           compact
                           showDetail={false}
@@ -366,7 +387,11 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                           status={user.status}
                         />
                       </Td>
-                      <Td borderBottom={0} minW="100px" pr={0}>
+                      <Td
+                        borderBottom={isOpen ? 0 : undefined}
+                        minW="100px"
+                        pr={0}
+                      >
                         <UsageSliderCompact
                           totalUsedTraffic={user.lifetime_used_traffic}
                           dataLimitResetStrategy={
@@ -377,7 +402,13 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                           colorScheme={statusColors[user.status].bandWidthColor}
                         />
                       </Td>
-                      <Td p={0} borderBottom={0} w="32px" minW="32px">
+                      <Td
+                        p={0}
+                        borderBottom={isOpen ? 0 : undefined}
+                        borderBottomRightRadius={isLast && !isOpen ? "8px" : undefined}
+                        w="32px"
+                        minW="32px"
+                      >
                         <AccordionArrowIcon
                           color="gray.600"
                           _dark={{
@@ -391,17 +422,32 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                       </Td>
                     </Tr>
                     <Tr
-                      className="collapsible"
+                      className={classNames("collapsible", {
+                        "last-row": isLast && isOpen,
+                      })}
+                      display={isOpen ? "table-row" : "none"}
                       onClick={toggleAccordion.bind(null, i)}
                     >
-                      <Td p={0} colSpan={4}>
-                        <AccordionItem border={0}>
+                      <Td
+                        p={0}
+                        colSpan={4}
+                        borderBottomLeftRadius={isLast && isOpen ? "8px" : undefined}
+                        borderBottomRightRadius={isLast && isOpen ? "8px" : undefined}
+                      >
+                        <AccordionItem
+                          border={0}
+                          borderBottomLeftRadius={isLast && isOpen ? "8px" : undefined}
+                          borderBottomRightRadius={isLast && isOpen ? "8px" : undefined}
+                          overflow="hidden"
+                        >
                           <AccordionButton display="none"></AccordionButton>
                           <AccordionPanel
                             border={0}
                             cursor="pointer"
                             px={6}
                             py={3}
+                            borderBottomLeftRadius={isLast && isOpen ? "8px" : undefined}
+                            borderBottomRightRadius={isLast && isOpen ? "8px" : undefined}
                           >
                             <VStack justifyContent="space-between" spacing="4">
                               <VStack
@@ -482,6 +528,17 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                   </Fragment>
                 );
               })}
+            {!useTable && users?.length === 0 && (
+              <Tr className="last-row">
+                <Td
+                  colSpan={4}
+                  borderBottomLeftRadius="8px"
+                  borderBottomRightRadius="8px"
+                >
+                  <EmptySection isFiltered={isFiltered} />
+                </Td>
+              </Tr>
+            )}
           </Tbody>
         </Table>
       </Accordion>
@@ -546,7 +603,7 @@ export const UsersTable: FC<UsersTableProps> = (props) => {
                   _focusVisible={{
                     border: "0 !important",
                   }}
-                  value={filters.sort}
+                  value={filters.status || ""}
                   onChange={handleStatusFilter}
                 >
                   <option></option>
@@ -638,10 +695,38 @@ type ActionButtonsProps = {
 
 const ActionButtons: FC<ActionButtonsProps> = ({ user }) => {
   const { setQRCode, setSubLink } = useDashboard();
+  const { t } = useTranslation();
+  const toast = useToast();
+  const queryClient = useQueryClient();
+
+  const { data: pluginsList } = useQuery(
+    "all-plugins-list",
+    () => fetch("/plugins"),
+    {
+      staleTime: 2000,
+      refetchOnWindowFocus: true,
+    }
+  );
+
+  useEffect(() => {
+    const handleUpdate = () => {
+      queryClient.invalidateQueries("all-plugins-list");
+    };
+    window.addEventListener("plugins-updated", handleUpdate);
+    return () => window.removeEventListener("plugins-updated", handleUpdate);
+  }, [queryClient]);
+
+  const isCryptEnabled = useMemo(() => {
+    const list: any[] = (pluginsList as any[]) || [];
+    const happ = list.find((p) => p.id === "happ" && p.enabled);
+    return Boolean(happ);
+  }, [pluginsList]);
 
   const proxyLinks = user.links.join("\r\n");
 
   const [copied, setCopied] = useState([-1, false]);
+  const [copyingCrypt, setCopyingCrypt] = useState(false);
+
   useEffect(() => {
     if (copied[1]) {
       setTimeout(() => {
@@ -649,6 +734,53 @@ const ActionButtons: FC<ActionButtonsProps> = ({ user }) => {
       }, 1000);
     }
   }, [copied]);
+
+  const handleCopyCrypt = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCopyingCrypt(true);
+    try {
+      const res: any = await fetch(`/plugins/happ/crypt/${encodeURIComponent(user.username)}`);
+      if (res?.crypt_link) {
+        let success = false;
+        try {
+          await navigator.clipboard.writeText(res.crypt_link);
+          success = true;
+        } catch {
+          const el = document.createElement("textarea");
+          el.value = res.crypt_link;
+          el.setAttribute("readonly", "");
+          el.style.position = "absolute";
+          el.style.left = "-9999px";
+          document.body.appendChild(el);
+          el.select();
+          success = document.execCommand("copy");
+          document.body.removeChild(el);
+        }
+
+        if (success) {
+          setCopied([2, true]);
+          toast({
+            title: t("usersTable.copiedCrypt") || "Crypt copied",
+            status: "success",
+            duration: 2000,
+            isClosable: true,
+          });
+        }
+      }
+    } catch (err: any) {
+      toast({
+        title: "Failed to get crypt link",
+        description: err?.message || String(err),
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+      });
+    } finally {
+      setCopyingCrypt(false);
+    }
+  };
+
   return (
     <HStack
       justifyContent="flex-end"
@@ -699,6 +831,39 @@ const ActionButtons: FC<ActionButtonsProps> = ({ user }) => {
           </Tooltip>
         </div>
       </CopyToClipboard>
+
+      {/* Copy Crypt Link when Happ Crypt is enabled */}
+      {isCryptEnabled && (
+        <div>
+          <Tooltip
+            label={
+              copied[0] == 2 && copied[1]
+                ? t("usersTable.copiedCrypt") || "Crypt copied"
+                : t("usersTable.copyCrypt") || "Copy Crypt"
+            }
+            placement="top"
+          >
+            <IconButton
+              p="0 !important"
+              aria-label="copy crypt link"
+              bg="transparent"
+              _dark={{
+                _hover: {
+                  bg: "gray.700",
+                },
+              }}
+              size={{
+                base: "sm",
+                md: "md",
+              }}
+              isLoading={copyingCrypt}
+              onClick={handleCopyCrypt}
+            >
+              {copied[0] == 2 && copied[1] ? <CopiedIcon /> : <CryptLinkIcon />}
+            </IconButton>
+          </Tooltip>
+        </div>
+      )}
       <CopyToClipboard
         text={proxyLinks}
         onCopy={() => {

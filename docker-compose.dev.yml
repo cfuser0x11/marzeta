@@ -1,0 +1,19 @@
+services:
+  marzban-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: marzban-dev
+    restart: unless-stopped
+    env_file:
+      - .env.dev
+    volumes:
+      - ./:/code
+      - marzban-dev-data:/var/lib/marzban
+    ports:
+      - "8000:8000"
+      - "1080:1080"
+      - "2080-2090:2080-2090"
+
+volumes:
+  marzban-dev-data:

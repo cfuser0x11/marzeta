@@ -223,9 +223,6 @@ class ProxyInbound(Base):
 
 class ProxyHost(Base):
     __tablename__ = "hosts"
-    # __table_args__ = (
-    #     UniqueConstraint('inbound_tag', 'remark'),
-    # )
 
     id = Column(Integer, primary_key=True)
     remark = Column(String(256), unique=False, nullable=False)
@@ -244,15 +241,15 @@ class ProxyHost(Base):
         Enum(ProxyHostALPN),
         unique=False,
         nullable=False,
-        default=ProxyHostSecurity.none,
-        server_default=ProxyHostSecurity.none.name
+        default=ProxyHostALPN.none,
+        server_default=ProxyHostALPN.none.name
     )
     fingerprint = Column(
         Enum(ProxyHostFingerprint),
         unique=False,
         nullable=False,
-        default=ProxyHostSecurity.none,
-        server_default=ProxyHostSecurity.none.name
+        default=ProxyHostFingerprint.none,
+        server_default=ProxyHostFingerprint.none.name
     )
 
     inbound_tag = Column(String(256), ForeignKey("inbounds.tag"), nullable=False)
@@ -264,6 +261,10 @@ class ProxyHost(Base):
     noise_setting = Column(String(2000), nullable=True)
     random_user_agent = Column(Boolean, nullable=False, default=False, server_default='0')
     use_sni_as_host = Column(Boolean, nullable=False, default=False, server_default="0")
+    pinned_peer_cert_sha256 = Column(String(64), nullable=True)
+    verify_peer_cert_by_name = Column(String(256), nullable=True)
+    ech_setting = Column(String(256), nullable=True)
+    finalmask_setting = Column(String(2000), nullable=True)
 
 
 class System(Base):

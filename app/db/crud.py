@@ -119,7 +119,18 @@ def add_host(db: Session, inbound_tag: str, host: ProxyHostModify) -> List[Proxy
             inbound=inbound,
             security=host.security,
             alpn=host.alpn,
-            fingerprint=host.fingerprint
+            fingerprint=host.fingerprint,
+            allowinsecure=host.allowinsecure,
+            is_disabled=host.is_disabled,
+            mux_enable=host.mux_enable,
+            fragment_setting=host.fragment_setting,
+            noise_setting=host.noise_setting,
+            random_user_agent=host.random_user_agent,
+            use_sni_as_host=host.use_sni_as_host,
+            pinned_peer_cert_sha256=host.pinned_peer_cert_sha256,
+            verify_peer_cert_by_name=host.verify_peer_cert_by_name,
+            ech_setting=host.ech_setting,
+            finalmask_setting=host.finalmask_setting,
         )
     )
     db.commit()
@@ -159,6 +170,10 @@ def update_hosts(db: Session, inbound_tag: str, modified_hosts: List[ProxyHostMo
             noise_setting=host.noise_setting,
             random_user_agent=host.random_user_agent,
             use_sni_as_host=host.use_sni_as_host,
+            pinned_peer_cert_sha256=host.pinned_peer_cert_sha256,
+            verify_peer_cert_by_name=host.verify_peer_cert_by_name,
+            ech_setting=host.ech_setting,
+            finalmask_setting=host.finalmask_setting,
         ) for host in modified_hosts
     ]
     db.commit()
@@ -551,7 +566,7 @@ def reset_user_data_usage(db: Session, dbuser: User) -> User:
 
     dbuser.used_traffic = 0
     dbuser.node_usages.clear()
-    if dbuser.status not in (UserStatus.expired or UserStatus.disabled):
+    if dbuser.status not in (UserStatus.expired, UserStatus.disabled):
         dbuser.status = UserStatus.active.value
 
     if dbuser.next_plan:
@@ -588,8 +603,10 @@ def reset_user_by_next(db: Session, dbuser: User) -> User:
     dbuser.node_usages.clear()
     dbuser.status = UserStatus.active.value
 
-    dbuser.data_limit = dbuser.next_plan.data_limit + \
-        (0 if dbuser.next_plan.add_remaining_traffic else dbuser.data_limit - dbuser.used_traffic)
+    remaining = max(0, dbuser.data_limit - dbuser.used_traffic) if dbuser.data_limit else 0
+    dbuser.data_limit = dbuser.next_plan.data_limit + (
+        remaining if dbuser.next_plan.add_remaining_traffic else 0
+    )
     dbuser.expire = dbuser.next_plan.expire
 
     dbuser.used_traffic = 0

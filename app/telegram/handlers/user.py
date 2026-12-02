@@ -10,7 +10,7 @@ from app.utils.system import readable_size
 bot.add_custom_filter(ChatFilter())
 
 
-@bot.message_handler(commands=['usage'])
+@bot.message_handler(commands=['usage'], is_admin=True)
 def usage_command(message):
     username = extract_arguments(message.text)
     if not username:
@@ -27,10 +27,12 @@ def usage_command(message):
             'active': '✅',
             'expired': '🕰',
             'limited': '📵',
-            'disabled': '❌'}
+            'disabled': '❌',
+            'on_hold': '⏸',
+        }
 
         text = f'''\
-┌─{statuses[user.status]} <b>Status:</b> <code>{user.status.title()}</code>
+┌─{statuses.get(user.status, '❓')} <b>Status:</b> <code>{user.status.title()}</code>
 │          └─<b>Username:</b> <code>{user.username}</code>
 │
 ├─🔋 <b>Data limit:</b> <code>{readable_size(user.data_limit) if user.data_limit else 'Unlimited'}</code>

@@ -91,8 +91,6 @@ class Admin(BaseModel):
 
 class AdminCreate(Admin):
     password: str
-    telegram_id: Optional[int] = None
-    discord_webhook: Optional[str] = None
 
     @property
     def hashed_password(self):
@@ -130,7 +128,6 @@ class AdminPartialModify(AdminModify):
 
 
 class AdminInDB(Admin):
-    username: str
     hashed_password: str
 
     def verify_password(self, plain_password):

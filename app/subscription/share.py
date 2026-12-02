@@ -310,6 +310,14 @@ def process_inbounds_and_tags(
                         "fragment_setting": host["fragment_setting"],
                         "noise_setting": host["noise_setting"],
                         "random_user_agent": host["random_user_agent"],
+                        "pinned_peer_cert_sha256": host.get("pinned_peer_cert_sha256")
+                        or inbound.get("pinned_peer_cert_sha256", ""),
+                        "verify_peer_cert_by_name": host.get("verify_peer_cert_by_name")
+                        or inbound.get("verify_peer_cert_by_name", ""),
+                        "ech_setting": host.get("ech_setting")
+                        or inbound.get("ech_setting", ""),
+                        "finalmask_setting": host.get("finalmask_setting")
+                        or inbound.get("finalmask_setting", ""),
                     }
                 )
 

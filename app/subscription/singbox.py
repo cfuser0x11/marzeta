@@ -33,8 +33,6 @@ class SingBoxConfiguration(str):
         except TemplateNotFound:
             self.settings = {}
 
-        del user_agent_data
-
     def _remark_validation(self, remark):
         if not remark in self.proxy_remarks:
             return remark
@@ -49,10 +47,10 @@ class SingBoxConfiguration(str):
         self.config["outbounds"].append(outbound_data)
 
     def render(self, reverse=False):
-        urltest_types = ["vmess", "vless", "trojan", "shadowsocks"]
+        urltest_types = ["vmess", "vless", "trojan", "shadowsocks", "hysteria2"]
         urltest_tags = [outbound["tag"]
                         for outbound in self.config["outbounds"] if outbound["type"] in urltest_types]
-        selector_types = ["vmess", "vless", "trojan", "shadowsocks", "urltest"]
+        selector_types = ["vmess", "vless", "trojan", "shadowsocks", "hysteria2", "urltest"]
         selector_tags = [outbound["tag"]
                          for outbound in self.config["outbounds"] if outbound["type"] in selector_types]
 
@@ -230,6 +228,25 @@ class SingBoxConfiguration(str):
             ports = port.split(',')
             port = int(choice(ports))
 
+        if type in ('hysteria', 'hysteria2'):
+            config = {
+                "type": "hysteria2",
+                "tag": remark,
+                "server": address,
+                "server_port": port,
+            }
+            tls_conf = {"enabled": True}
+            if sni:
+                tls_conf["server_name"] = sni
+            if ais:
+                tls_conf["insecure"] = bool(ais)
+            if alpn:
+                tls_conf["alpn"] = [alpn] if not isinstance(alpn, list) else alpn
+            else:
+                tls_conf["alpn"] = ["h3"]
+            config["tls"] = tls_conf
+            return config
+
         config = {
             "type": type,
             "tag": remark,
@@ -332,5 +349,8 @@ class SingBoxConfiguration(str):
         elif inbound['protocol'] == 'shadowsocks':
             outbound['password'] = settings['password']
             outbound['method'] = settings['method']
+
+        elif inbound['protocol'] in ('hysteria', 'hysteria2'):
+            outbound['password'] = settings.get('password') or settings.get('auth', '')
 
         self.add_outbound(outbound)

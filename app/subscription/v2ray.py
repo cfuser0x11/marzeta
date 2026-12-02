@@ -52,6 +52,11 @@ class V2rayShareLink(str):
         else:
             path = old_path
 
+        pcs = inbound.get("pinned_peer_cert_sha256", "")
+        vcn = inbound.get("verify_peer_cert_by_name", "")
+        ech = inbound.get("ech_setting", "")
+        fm = inbound.get("finalmask_setting", "")
+
         if inbound["protocol"] == "vmess":
             link = self.vmess(
                 remark=remark,
@@ -81,6 +86,10 @@ class V2rayShareLink(str):
                 heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
                 keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
                 xmux=inbound.get("xmux", {}),
+                pcs=pcs,
+                vcn=vcn,
+                ech=ech,
+                fm=fm,
             )
 
         elif inbound["protocol"] == "vless":
@@ -113,6 +122,11 @@ class V2rayShareLink(str):
                 heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
                 keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
                 xmux=inbound.get("xmux", {}),
+                encryption=settings.get("encryption", ""),
+                pcs=pcs,
+                vcn=vcn,
+                ech=ech,
+                fm=fm,
             )
 
         elif inbound["protocol"] == "trojan":
@@ -145,6 +159,10 @@ class V2rayShareLink(str):
                 heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
                 keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
                 xmux=inbound.get("xmux", {}),
+                pcs=pcs,
+                vcn=vcn,
+                ech=ech,
+                fm=fm,
             )
 
         elif inbound["protocol"] == "shadowsocks":
@@ -154,6 +172,21 @@ class V2rayShareLink(str):
                 port=inbound["port"],
                 password=settings["password"],
                 method=settings["method"],
+            )
+
+        elif inbound["protocol"] in ("hysteria2", "hysteria"):
+            auth = settings.get("password") or settings.get("auth", "")
+            link = self.hysteria2(
+                remark=remark,
+                address=address,
+                port=inbound["port"],
+                auth=auth,
+                sni=inbound.get("sni", ""),
+                alpn=inbound.get("alpn", "h3"),
+                ais=inbound.get("ais", ""),
+                pcs=pcs,
+                vcn=vcn,
+                fm=fm,
             )
         else:
             return
@@ -190,6 +223,10 @@ class V2rayShareLink(str):
             heartbeatPeriod: int = 0,
             keepAlivePeriod: int = 0,
             xmux: dict = {},
+            pcs="",
+            vcn="",
+            ech="",
+            fm="",
     ):
         payload = {
             "add": address,
@@ -226,6 +263,15 @@ class V2rayShareLink(str):
             payload["sid"] = sid
             if spx:
                 payload["spx"] = spx
+
+        if pcs:
+            payload["pcs"] = pcs
+        if vcn:
+            payload["vcn"] = vcn
+        if ech:
+            payload["ech"] = ech
+        if fm:
+            payload["fm"] = fm
 
         if net == "grpc":
             if multiMode:
@@ -289,6 +335,11 @@ class V2rayShareLink(str):
               heartbeatPeriod: int = 0,
               keepAlivePeriod: int = 0,
               xmux: dict = {},
+              encryption='',
+              pcs='',
+              vcn='',
+              ech='',
+              fm='',
               ):
 
         payload = {
@@ -298,6 +349,9 @@ class V2rayShareLink(str):
         }
         if flow and (tls in ('tls', 'reality') and net in ('tcp', 'raw', 'kcp') and type != 'http'):
             payload['flow'] = flow
+
+        if encryption and encryption != 'none':
+            payload['encryption'] = encryption
 
         if net == 'grpc':
             payload['serviceName'] = path
@@ -360,6 +414,15 @@ class V2rayShareLink(str):
             if spx:
                 payload["spx"] = spx
 
+        if pcs:
+            payload["pcs"] = pcs
+        if vcn:
+            payload["vcn"] = vcn
+        if ech:
+            payload["ech"] = ech
+        if fm:
+            payload["fm"] = fm
+
         return (
             "vless://"
             + f"{id}@{address}:{port}?"
@@ -397,6 +460,10 @@ class V2rayShareLink(str):
                heartbeatPeriod: int = 0,
                keepAlivePeriod: int = 0,
                xmux: dict = {},
+               pcs='',
+               vcn='',
+               ech='',
+               fm='',
                ):
 
         payload = {
@@ -467,12 +534,52 @@ class V2rayShareLink(str):
             if spx:
                 payload["spx"] = spx
 
+        if pcs:
+            payload["pcs"] = pcs
+        if vcn:
+            payload["vcn"] = vcn
+        if ech:
+            payload["ech"] = ech
+        if fm:
+            payload["fm"] = fm
+
         return (
             "trojan://"
             + f"{urlparse.quote(password, safe=':')}@{address}:{port}?"
             + urlparse.urlencode(payload)
             + f"#{urlparse.quote(remark)}"
         )
+
+    @classmethod
+    def hysteria2(
+            cls,
+            remark: str,
+            address: str,
+            port: int,
+            auth: str,
+            sni: str = "",
+            alpn: str = "h3",
+            ais="",
+            pcs: str = "",
+            vcn: str = "",
+            fm: str = "",
+    ) -> str:
+        payload = {}
+        if sni:
+            payload["sni"] = sni
+        if alpn:
+            payload["alpn"] = alpn
+        if ais:
+            payload["insecure"] = 1
+        if pcs:
+            payload["pcs"] = pcs
+        if vcn:
+            payload["vcn"] = vcn
+        if fm:
+            payload["fm"] = fm
+
+        query_str = ("?" + urlparse.urlencode(payload)) if payload else ""
+        return f"hysteria2://{quote(auth, safe='')}@{address}:{port}{query_str}#{quote(remark)}"
 
     @classmethod
     def shadowsocks(
@@ -524,7 +631,8 @@ class V2rayJsonConfig(str):
         return json.dumps(self.config, indent=4, cls=UUIDEncoder)
 
     @staticmethod
-    def tls_config(sni=None, fp=None, alpn=None, ais: bool = False) -> dict:
+    def tls_config(sni=None, fp=None, alpn=None, ais: bool = False,
+                   pcs: str = "", vcn: str = "", ech: str = "") -> dict:
 
         tlsSettings = {}
         if sni is not None:
@@ -537,6 +645,13 @@ class V2rayJsonConfig(str):
         if alpn:
             tlsSettings["alpn"] = [alpn] if not isinstance(
                 alpn, list) else alpn
+
+        if pcs:
+            tlsSettings["pinnedPeerCertSha256"] = pcs
+        if vcn:
+            tlsSettings["verifyPeerCertByName"] = vcn
+        if ech:
+            tlsSettings["echForceQuery"] = True
 
         tlsSettings["show"] = False
 
@@ -603,7 +718,11 @@ class V2rayJsonConfig(str):
                          noGRPCHeader: bool = False,
                          keepAlivePeriod: int = 0,
                          ) -> dict:
-        config = copy.deepcopy(self.settings.get("splithttpSettings", {}))
+        config = copy.deepcopy(
+            self.settings.get("xhttpSettings")
+            or self.settings.get("splithttpSettings")
+            or {}
+        )
 
         config["mode"] = mode
         if path:
@@ -773,7 +892,7 @@ class V2rayJsonConfig(str):
     @staticmethod
     def stream_setting_config(network=None, security=None,
                               network_setting=None, tls_settings=None,
-                              sockopt=None) -> dict:
+                              sockopt=None, finalmask=None) -> dict:
 
         streamSettings = {"network": network}
 
@@ -786,6 +905,15 @@ class V2rayJsonConfig(str):
 
         if sockopt:
             streamSettings['sockopt'] = sockopt
+
+        if finalmask:
+            if isinstance(finalmask, str):
+                try:
+                    streamSettings['finalmask'] = json.loads(finalmask)
+                except Exception:
+                    pass
+            elif isinstance(finalmask, dict):
+                streamSettings['finalmask'] = finalmask
 
         return streamSettings
 
@@ -809,7 +937,7 @@ class V2rayJsonConfig(str):
         }
 
     @staticmethod
-    def vless_config(address=None, port=None, id=None, flow="") -> dict:
+    def vless_config(address=None, port=None, id=None, flow="", encryption="none") -> dict:
         return {
             "vnext": [
                 {
@@ -819,7 +947,7 @@ class V2rayJsonConfig(str):
                         {
                             "id": id,
                             "security": "auto",
-                            "encryption": "none",
+                            "encryption": encryption or "none",
                             "email": "https://gozargah.github.io/marzban/",
                             "alterId": 0,
                             "flow": flow
@@ -926,6 +1054,11 @@ class V2rayJsonConfig(str):
                             noGRPCHeader: bool = False,
                             heartbeatPeriod: int = 0,
                             keepAlivePeriod: int = 0,
+                            pcs='',
+                            vcn='',
+                            ech='',
+                            finalmask=None,
+                            auth='',
                             ) -> dict:
 
         if net == "ws":
@@ -960,11 +1093,18 @@ class V2rayJsonConfig(str):
                                                     noGRPCHeader=noGRPCHeader,
                                                     keepAlivePeriod=keepAlivePeriod,
                                                     )
+        elif net in ("hysteria", "hysteria2"):
+            network_setting = copy.deepcopy(self.settings.get("hysteriaSettings", {
+                "version": 2
+            }))
+            if auth:
+                network_setting['auth'] = auth
         else:
             network_setting = {}
 
         if tls == "tls":
-            tls_settings = self.tls_config(sni=sni, fp=fp, alpn=alpn, ais=ais)
+            tls_settings = self.tls_config(sni=sni, fp=fp, alpn=alpn, ais=ais,
+                                          pcs=pcs, vcn=vcn, ech=ech)
         elif tls == "reality":
             tls_settings = self.reality_config(
                 sni=sni, fp=fp, pbk=pbk, sid=sid, spx=spx)
@@ -981,7 +1121,8 @@ class V2rayJsonConfig(str):
         return self.stream_setting_config(network=net, security=tls,
                                           network_setting=network_setting,
                                           tls_settings=tls_settings,
-                                          sockopt=sockopt)
+                                          sockopt=sockopt,
+                                          finalmask=finalmask)
 
     def add(self, remark: str, address: str, inbound: dict, settings: dict):
 
@@ -1024,7 +1165,8 @@ class V2rayJsonConfig(str):
             outbound["settings"] = self.vless_config(address=address,
                                                      port=port,
                                                      id=settings['id'],
-                                                     flow=flow)
+                                                     flow=flow,
+                                                     encryption=settings.get('encryption', 'none'))
 
         elif inbound['protocol'] == 'trojan':
             outbound["settings"] = self.trojan_config(address=address,
@@ -1036,6 +1178,14 @@ class V2rayJsonConfig(str):
                                                            port=port,
                                                            password=settings['password'],
                                                            method=settings['method'])
+
+        elif inbound['protocol'] in ('hysteria', 'hysteria2'):
+            outbound["protocol"] = "hysteria"
+            outbound["settings"] = {
+                "version": 2,
+                "address": address,
+                "port": port
+            }
 
         outbounds = [outbound]
         dialer_proxy = ''
@@ -1070,6 +1220,11 @@ class V2rayJsonConfig(str):
             noGRPCHeader=inbound.get("noGRPCHeader", False),
             heartbeatPeriod=inbound.get("heartbeatPeriod", 0),
             keepAlivePeriod=inbound.get("keepAlivePeriod", 0),
+            pcs=inbound.get('pinned_peer_cert_sha256', ''),
+            vcn=inbound.get('verify_peer_cert_by_name', ''),
+            ech=inbound.get('ech_setting', ''),
+            finalmask=inbound.get('finalmask_setting') or inbound.get('finalmask'),
+            auth=settings.get('password') or settings.get('auth', ''),
         )
 
         mux_json = json.loads(self.mux_template)

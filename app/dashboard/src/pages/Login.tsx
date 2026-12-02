@@ -78,7 +78,16 @@ export const Login: FC = () => {
         navigate("/");
       })
       .catch((err) => {
-        setError(err.response._data.detail);
+        const detail = err?.response?._data?.detail;
+        if (typeof detail === "string") {
+          setError(detail);
+        } else if (Array.isArray(detail)) {
+          setError(detail.map((e: any) => e.msg || String(e)).join(", "));
+        } else if (typeof detail === "object" && detail !== null) {
+          setError(Object.values(detail).join(", "));
+        } else {
+          setError(err?.message || "Incorrect username or password");
+        }
       })
       .finally(setLoading.bind(null, false));
   };

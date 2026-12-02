@@ -8,6 +8,7 @@ import {
   MenuItem,
   MenuList,
   Text,
+  Tooltip,
   useColorMode,
 } from "@chakra-ui/react";
 import {
@@ -15,28 +16,27 @@ import {
   Bars3Icon,
   ChartPieIcon,
   Cog6ToothIcon,
-  CurrencyDollarIcon,
+  CubeTransparentIcon,
   DocumentMinusIcon,
   LinkIcon,
   MoonIcon,
+  PuzzlePieceIcon,
   SquaresPlusIcon,
   SunIcon,
 } from "@heroicons/react/24/outline";
-import { DONATION_URL, REPO_URL } from "constants/Project";
 import { useDashboard } from "contexts/DashboardContext";
-import differenceInDays from "date-fns/differenceInDays";
-import isValid from "date-fns/isValid";
-import { FC, ReactNode, useState } from "react";
-import GitHubButton from "react-github-btn";
+import useGetUser from "hooks/useGetUser";
+import { FC, useEffect, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "react-query";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { fetch } from "service/http";
+import { PluginType } from "types/plugin";
+import { getPluginIcon } from "utils/pluginIcons";
 import { updateThemeColor } from "utils/themeColor";
 import { Language } from "./Language";
-import useGetUser from "hooks/useGetUser";
+import { PluginModal } from "./PluginModal";
 
-type HeaderProps = {
-  actions?: ReactNode;
-};
 const iconProps = {
   baseStyle: {
     w: 4,
@@ -46,42 +46,16 @@ const iconProps = {
 
 const DarkIcon = chakra(MoonIcon, iconProps);
 const LightIcon = chakra(SunIcon, iconProps);
-const CoreSettingsIcon = chakra(Cog6ToothIcon, iconProps);
+const CoreSettingsIcon = chakra(CubeTransparentIcon, iconProps);
 const SettingsIcon = chakra(Bars3Icon, iconProps);
 const LogoutIcon = chakra(ArrowLeftOnRectangleIcon, iconProps);
-const DonationIcon = chakra(CurrencyDollarIcon, iconProps);
 const HostsIcon = chakra(LinkIcon, iconProps);
-const NodesIcon = chakra(SquaresPlusIcon, iconProps);
 const NodesUsageIcon = chakra(ChartPieIcon, iconProps);
-const ResetUsageIcon = chakra(DocumentMinusIcon, iconProps);
-const NotificationCircle = chakra(Box, {
-  baseStyle: {
-    bg: "yellow.500",
-    w: "2",
-    h: "2",
-    rounded: "full",
-    position: "absolute",
-  },
-});
+const PluginsIcon = chakra(PuzzlePieceIcon, iconProps);
+const MarzetaIcon = chakra(Cog6ToothIcon, iconProps);
 
-const NOTIFICATION_KEY = "marzban-menu-notification";
-
-export const shouldShowDonation = (): boolean => {
-  const date = localStorage.getItem(NOTIFICATION_KEY);
-  if (!date) return true;
-  try {
-    if (date && isValid(parseInt(date))) {
-      if (differenceInDays(new Date(), new Date(parseInt(date))) >= 7)
-        return true;
-      return false;
-    }
-    return true;
-  } catch (err) {
-    return true;
-  }
-};
-
-export const Header: FC<HeaderProps> = ({ actions }) => {
+export const Header: FC = () => {
+  const navigate = useNavigate();
   const { userData, getUserIsSuccess, getUserIsPending } = useGetUser();
 
   const isSudo = () => {
@@ -93,162 +67,234 @@ export const Header: FC<HeaderProps> = ({ actions }) => {
 
   const {
     onEditingHosts,
-    onResetAllUsage,
-    onEditingNodes,
     onShowingNodesUsage,
   } = useDashboard();
   const { t } = useTranslation();
   const { colorMode, toggleColorMode } = useColorMode();
-  const [showDonationNotif, setShowDonationNotif] = useState(
-    shouldShowDonation()
-  );
-  const gBtnColor = colorMode === "dark" ? "dark_dimmed" : colorMode;
+  const isDark = colorMode === "dark";
+  const queryClient = useQueryClient();
 
-  const handleOnClose = () => {
-    localStorage.setItem(NOTIFICATION_KEY, new Date().getTime().toString());
-    setShowDonationNotif(false);
+  const { data: pluginsData } = useQuery(
+    "active-ui-plugins",
+    () => fetch("/plugins"),
+    {
+      staleTime: 2000,
+      refetchOnWindowFocus: true,
+    }
+  );
+
+  const activeUiPlugins = useMemo(() => {
+    const list: PluginType[] = (pluginsData as PluginType[]) || [];
+    return list.filter((p) => p.enabled && p.ui);
+  }, [pluginsData]);
+
+  const [modalPlugin, setModalPlugin] = useState<PluginType | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePluginsUpdated = () => {
+      queryClient.invalidateQueries("active-ui-plugins");
+    };
+
+    window.addEventListener("plugins-updated", handlePluginsUpdated);
+    return () => {
+      window.removeEventListener("plugins-updated", handlePluginsUpdated);
+    };
+  }, [queryClient]);
+
+  const handlePluginAction = (plugin: PluginType) => {
+    const target = plugin.ui?.target || "page";
+    if (target === "popup") {
+      setModalPlugin(plugin);
+      setIsModalOpen(true);
+    } else {
+      navigate(`/plugin/${plugin.id}`);
+    }
+  };
+
+  const menuItemProps = {
+    maxW: "170px",
+    fontSize: "sm",
+    cursor: "pointer",
+    _hover: {
+      bg: isDark ? "whiteAlpha.200" : "gray.100",
+    },
+    _focus: {
+      bg: isDark ? "whiteAlpha.200" : "gray.100",
+    },
   };
 
   return (
-    <HStack
-      gap={2}
-      justifyContent="space-between"
-      __css={{
-        "& .menuList": {
-          direction: "ltr",
-        },
-      }}
-      position="relative"
-    >
-      <Text as="h1" fontWeight="semibold" fontSize="2xl">
-        {t("users")}
-      </Text>
-      {showDonationNotif && (
-        <NotificationCircle top="0" right="0" zIndex={9999} />
-      )}
-      <Box overflow="auto" css={{ direction: "rtl" }}>
-        <HStack alignItems="center">
-          <Menu>
-            <MenuButton
-              as={IconButton}
-              size="sm"
-              variant="outline"
-              icon={
-                <>
-                  <SettingsIcon />
-                </>
-              }
-              position="relative"
-            ></MenuButton>
-            <MenuList minW="170px" zIndex={99999} className="menuList">
-              {isSudo() && (
-                <>
-                  <MenuItem
-                    maxW="170px"
-                    fontSize="sm"
-                    icon={<HostsIcon />}
-                    onClick={onEditingHosts.bind(null, true)}
-                  >
-                    {t("header.hostSettings")}
+    <>
+      <HStack
+        gap={2}
+        justifyContent="space-between"
+        __css={{
+          "& .menuList": {
+            direction: "ltr",
+            "& .chakra-menu__menu-item:hover, & .chakra-menu__menu-item[data-hover], & .chakra-menu__menu-item:focus, & .chakra-menu__menu-item[data-focus]": {
+              bg: isDark ? "whiteAlpha.200 !important" : "gray.100 !important",
+            },
+          },
+        }}
+        position="relative"
+      >
+        <Text as="h1" fontWeight="semibold" fontSize="2xl">
+          {t("users")}
+        </Text>
+        <Box overflow="auto" css={{ direction: "rtl" }}>
+          <HStack alignItems="center">
+            <Menu autoSelect={false}>
+              <MenuButton
+                as={IconButton}
+                size="sm"
+                variant="outline"
+                icon={<SettingsIcon />}
+                position="relative"
+              ></MenuButton>
+              <MenuList
+                minW="170px"
+                zIndex={99999}
+                className="menuList"
+                motionProps={{
+                  transition: { duration: 0.08, ease: "easeOut" },
+                }}
+              >
+                {isSudo() && (
+                  <>
+                    <MenuItem
+                      {...menuItemProps}
+                      icon={<HostsIcon />}
+                      onClick={onEditingHosts.bind(null, true)}
+                    >
+                      {t("header.hostSettings")}
+                    </MenuItem>
+                    <MenuItem
+                      {...menuItemProps}
+                      icon={<NodesUsageIcon />}
+                      onClick={onShowingNodesUsage.bind(null, true)}
+                    >
+                      {t("header.nodesUsage")}
+                    </MenuItem>
+                    <MenuItem
+                      {...menuItemProps}
+                      icon={<PluginsIcon />}
+                      onClick={() => navigate("/plugins")}
+                    >
+                      {t("header.plugins")}
+                    </MenuItem>
+                    <MenuItem
+                      {...menuItemProps}
+                      icon={<MarzetaIcon />}
+                      onClick={() => navigate("/marzeta")}
+                    >
+                      Marzeta
+                    </MenuItem>
+                    {/* Dynamic Plugin Menu Items */}
+                    {activeUiPlugins
+                      .filter((p) => (p.ui?.location || "menu") !== "header")
+                      .map((p) => (
+                        <MenuItem
+                          key={p.id}
+                          {...menuItemProps}
+                          icon={
+                            p.icon_url ? (
+                              <chakra.img
+                                src={p.icon_url}
+                                alt={p.name}
+                                w="16px"
+                                h="16px"
+                                minW="16px"
+                                minH="16px"
+                                borderRadius="3px"
+                                objectFit="contain"
+                              />
+                            ) : (
+                              getPluginIcon(p.ui?.icon)
+                            )
+                          }
+                          onClick={() => handlePluginAction(p)}
+                        >
+                          {p.ui?.title || p.name}
+                        </MenuItem>
+                      ))}
+                  </>
+                )}
+                <Link to="/login">
+                  <MenuItem {...menuItemProps} icon={<LogoutIcon />}>
+                    {t("header.logout")}
                   </MenuItem>
-                  <MenuItem
-                    maxW="170px"
-                    fontSize="sm"
-                    icon={<NodesIcon />}
-                    onClick={onEditingNodes.bind(null, true)}
-                  >
-                    {t("header.nodeSettings")}
-                  </MenuItem>
-                  <MenuItem
-                    maxW="170px"
-                    fontSize="sm"
-                    icon={<NodesUsageIcon />}
-                    onClick={onShowingNodesUsage.bind(null, true)}
-                  >
-                    {t("header.nodesUsage")}
-                  </MenuItem>
-                  <MenuItem
-                    maxW="170px"
-                    fontSize="sm"
-                    icon={<ResetUsageIcon />}
-                    onClick={onResetAllUsage.bind(null, true)}
-                  >
-                    {t("resetAllUsage")}
-                  </MenuItem>
-                </>
-              )}
-              <Link to={DONATION_URL} target="_blank">
-                <MenuItem
-                  maxW="170px"
-                  fontSize="sm"
-                  icon={<DonationIcon />}
-                  position="relative"
-                  onClick={handleOnClose}
-                >
-                  {t("header.donation")}{" "}
-                  {showDonationNotif && (
-                    <NotificationCircle top="3" right="2" />
-                  )}
-                </MenuItem>
-              </Link>
-              <Link to="/login">
-                <MenuItem maxW="170px" fontSize="sm" icon={<LogoutIcon />}>
-                  {t("header.logout")}
-                </MenuItem>
-              </Link>
-            </MenuList>
-          </Menu>
+                </Link>
+              </MenuList>
+            </Menu>
 
-          {isSudo() && (
+            {isSudo() && (
+              <IconButton
+                size="sm"
+                variant="outline"
+                aria-label="core"
+                onClick={() => {
+                  useDashboard.setState({ isEditingCore: true });
+                }}
+              >
+                <CoreSettingsIcon />
+              </IconButton>
+            )}
+
+            {/* Dynamic Plugin Header Buttons */}
+            {isSudo() &&
+              activeUiPlugins
+                .filter((p) => p.ui?.location === "header" || p.ui?.location === "both")
+                .map((p) => (
+                  <Tooltip key={p.id} label={p.ui?.title || p.name}>
+                    <IconButton
+                      size="sm"
+                      variant="outline"
+                      aria-label={p.ui?.title || p.name}
+                      icon={
+                        p.icon_url ? (
+                          <chakra.img
+                            src={p.icon_url}
+                            alt={p.name}
+                            w="16px"
+                            h="16px"
+                            minW="16px"
+                            minH="16px"
+                            borderRadius="3px"
+                            objectFit="contain"
+                          />
+                        ) : (
+                          getPluginIcon(p.ui?.icon)
+                        )
+                      }
+                      onClick={() => handlePluginAction(p)}
+                    />
+                  </Tooltip>
+                ))}
+
+            <Language />
+
             <IconButton
               size="sm"
               variant="outline"
-              aria-label="core settings"
+              aria-label="switch theme"
               onClick={() => {
-                useDashboard.setState({ isEditingCore: true });
+                updateThemeColor(colorMode == "dark" ? "light" : "dark");
+                toggleColorMode();
               }}
             >
-              <CoreSettingsIcon />
+              {colorMode === "light" ? <DarkIcon /> : <LightIcon />}
             </IconButton>
-          )}
+          </HStack>
+        </Box>
+      </HStack>
 
-          <Language />
-
-          <IconButton
-            size="sm"
-            variant="outline"
-            aria-label="switch theme"
-            onClick={() => {
-              updateThemeColor(colorMode == "dark" ? "light" : "dark");
-              toggleColorMode();
-            }}
-          >
-            {colorMode === "light" ? <DarkIcon /> : <LightIcon />}
-          </IconButton>
-
-          <Box
-            css={{ direction: "ltr" }}
-            display="flex"
-            alignItems="center"
-            pr="2"
-            __css={{
-              "&  span": {
-                display: "inline-flex",
-              },
-            }}
-          >
-            <GitHubButton
-              href={REPO_URL}
-              data-color-scheme={`no-preference: ${gBtnColor}; light: ${gBtnColor}; dark: ${gBtnColor};`}
-              data-size="large"
-              data-show-count="true"
-              aria-label="Star Marzban on GitHub"
-            >
-              Star
-            </GitHubButton>
-          </Box>
-        </HStack>
-      </Box>
-    </HStack>
+      {/* Dynamic Plugin Popup Modal */}
+      <PluginModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        plugin={modalPlugin}
+      />
+    </>
   );
 };

@@ -1,3 +1,4 @@
+import secrets
 from typing import Optional, Union
 from app.models.admin import AdminInDB, AdminValidationResult, Admin
 from app.models.user import UserResponse, UserStatus
@@ -10,12 +11,21 @@ from app.utils.jwt import get_subscription_payload
 
 def validate_admin(db: Session, username: str, password: str) -> Optional[AdminValidationResult]:
     """Validate admin credentials with environment variables or database."""
-    if SUDOERS.get(username) == password:
-        return AdminValidationResult(username=username, is_sudo=True)
+    sudo_pwd = SUDOERS.get(username)
+    if sudo_pwd:
+        try:
+            if secrets.compare_digest(str(sudo_pwd).encode("utf-8"), str(password).encode("utf-8")):
+                return AdminValidationResult(username=username, is_sudo=True)
+        except Exception:
+            pass
 
     dbadmin = crud.get_admin(db, username)
-    if dbadmin and AdminInDB.model_validate(dbadmin).verify_password(password):
-        return AdminValidationResult(username=dbadmin.username, is_sudo=dbadmin.is_sudo)
+    if dbadmin:
+        try:
+            if AdminInDB.model_validate(dbadmin).verify_password(password):
+                return AdminValidationResult(username=dbadmin.username, is_sudo=dbadmin.is_sudo)
+        except Exception:
+            pass
 
     return None
 

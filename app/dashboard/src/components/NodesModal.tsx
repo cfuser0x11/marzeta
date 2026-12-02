@@ -24,6 +24,7 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
+  Spinner,
   Switch,
   Text,
   Tooltip,
@@ -333,6 +334,7 @@ const NodeForm: NodeFormType = ({
         min_node_version: string;
         certificate: string;
       }>("/node/settings"),
+    staleTime: 60000,
   });
   function selectText(node: HTMLElement) {
     // @ts-ignore
@@ -380,14 +382,14 @@ const NodeForm: NodeFormType = ({
                   label={t(
                     !showCertificate
                       ? "nodes.show-certificate"
-                      : "nodes.show-certificate"
+                      : "nodes.hide-certificate"
                   )}
                 >
                   <IconButton
                     aria-label={t(
                       !showCertificate
                         ? "nodes.show-certificate"
-                        : "nodes.show-certificate"
+                        : "nodes.hide-certificate"
                     )}
                     onClick={setShowCertificate.bind(null, !showCertificate)}
                     colorScheme="whiteAlpha"
@@ -537,16 +539,10 @@ const NodeForm: NodeFormType = ({
   );
 };
 
-export const NodesDialog: FC = () => {
-  const { isEditingNodes, onEditingNodes } = useDashboard();
+export const NodesContent: FC<{ maxW?: any }> = ({ maxW = "full" }) => {
   const { t } = useTranslation();
   const [openAccordions, setOpenAccordions] = useState<any>({});
   const { data: nodes, isLoading } = useNodesQuery();
-
-  const onClose = () => {
-    setOpenAccordions({});
-    onEditingNodes(false);
-  };
 
   const toggleAccordion = (index: number | string) => {
     if (openAccordions[String(index)]) {
@@ -557,50 +553,64 @@ export const NodesDialog: FC = () => {
   };
 
   return (
-    <>
-      <Modal isOpen={isEditingNodes} onClose={onClose}>
-        <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
-        <ModalContent mx="3" w="fit-content" maxW="3xl">
-          <ModalHeader pt={6}>
-            <Icon color="primary">
-              <ModalIcon color="white" />
-            </Icon>
-          </ModalHeader>
-          <ModalCloseButton mt={3} />
-          <ModalBody w="440px" pb={6} pt={3}>
-            <Text mb={3} opacity={0.8} fontSize="sm">
-              {t("nodes.title")}
-            </Text>
-            {isLoading && "loading..."}
+    <Box maxW={maxW} w="full">
+      {isLoading && (
+        <HStack py={3} spacing={2}>
+          <Spinner size="sm" color="primary.500" />
+          <Text fontSize="xs" color="gray.500">Loading nodes...</Text>
+        </HStack>
+      )}
 
-            <Accordion
-              w="full"
-              allowToggle
-              index={Object.keys(openAccordions).map((i) => parseInt(i))}
-            >
-              <VStack w="full">
-                {!isLoading &&
-                  nodes &&
-                  nodes.map((node, index) => {
-                    return (
-                      <NodeAccordion
-                        toggleAccordion={() => toggleAccordion(index)}
-                        key={node.name}
-                        node={node}
-                      />
-                    );
-                  })}
-
-                <AddNodeForm
-                  toggleAccordion={() => toggleAccordion((nodes || []).length)}
-                  resetAccordions={() => setOpenAccordions({})}
+      <Accordion
+        w="full"
+        allowToggle
+        index={Object.keys(openAccordions).map((i) => parseInt(i))}
+      >
+        <VStack w="full" spacing={2.5}>
+          {!isLoading &&
+            nodes &&
+            nodes.map((node, index) => {
+              return (
+                <NodeAccordion
+                  toggleAccordion={() => toggleAccordion(index)}
+                  key={node.name}
+                  node={node}
                 />
-              </VStack>
-            </Accordion>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+              );
+            })}
+
+          <AddNodeForm
+            toggleAccordion={() => toggleAccordion((nodes || []).length)}
+            resetAccordions={() => setOpenAccordions({})}
+          />
+        </VStack>
+      </Accordion>
       <DeleteNodeModal deleteCallback={() => setOpenAccordions({})} />
-    </>
+    </Box>
+  );
+};
+
+export const NodesDialog: FC = () => {
+  const { isEditingNodes, onEditingNodes } = useDashboard();
+
+  const onClose = () => {
+    onEditingNodes(false);
+  };
+
+  return (
+    <Modal isOpen={isEditingNodes} onClose={onClose}>
+      <ModalOverlay bg="blackAlpha.300" backdropFilter="blur(10px)" />
+      <ModalContent mx="3" w="fit-content" maxW="3xl">
+        <ModalHeader pt={6}>
+          <Icon color="primary">
+            <ModalIcon color="white" />
+          </Icon>
+        </ModalHeader>
+        <ModalCloseButton mt={3} />
+        <ModalBody w="440px" pb={6} pt={3}>
+          {isEditingNodes && <NodesContent maxW="440px" />}
+        </ModalBody>
+      </ModalContent>
+    </Modal>
   );
 };

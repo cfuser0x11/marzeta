@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.utils.system import random_password
 from xray_api.types.account import (
+    Hysteria2Account,
     ShadowsocksAccount,
     ShadowsocksMethods,
     TrojanAccount,
@@ -29,6 +30,7 @@ class ProxyTypes(str, Enum):
     VLESS = "vless"
     Trojan = "trojan"
     Shadowsocks = "shadowsocks"
+    Hysteria2 = "hysteria2"
 
     @property
     def account_model(self):
@@ -40,6 +42,8 @@ class ProxyTypes(str, Enum):
             return TrojanAccount
         if self == self.Shadowsocks:
             return ShadowsocksAccount
+        if self == self.Hysteria2:
+            return Hysteria2Account
 
     @property
     def settings_model(self):
@@ -51,6 +55,8 @@ class ProxyTypes(str, Enum):
             return TrojanSettings
         if self == self.Shadowsocks:
             return ShadowsocksSettings
+        if self == self.Hysteria2:
+            return Hysteria2Settings
 
 
 class ProxySettings(BaseModel, use_enum_values=True):
@@ -74,6 +80,7 @@ class VMessSettings(ProxySettings):
 class VLESSSettings(ProxySettings):
     id: UUID = Field(default_factory=uuid4)
     flow: XTLSFlows = XTLSFlows.NONE
+    encryption: Optional[str] = None
 
     def revoke(self):
         self.id = uuid4()
@@ -90,6 +97,13 @@ class TrojanSettings(ProxySettings):
 class ShadowsocksSettings(ProxySettings):
     password: str = Field(default_factory=random_password)
     method: ShadowsocksMethods = ShadowsocksMethods.CHACHA20_POLY1305
+
+    def revoke(self):
+        self.password = random_password()
+
+
+class Hysteria2Settings(ProxySettings):
+    password: str = Field(default_factory=random_password)
 
     def revoke(self):
         self.password = random_password()
@@ -155,7 +169,19 @@ class ProxyHost(BaseModel):
     noise_setting: Optional[str] = Field(None, nullable=True)
     random_user_agent: Union[bool, None] = None
     use_sni_as_host: Union[bool, None] = None
+    pinned_peer_cert_sha256: Optional[str] = Field(None, nullable=True)
+    verify_peer_cert_by_name: Optional[str] = Field(None, nullable=True)
+    ech_setting: Optional[str] = Field(None, nullable=True)
+    finalmask_setting: Optional[str] = Field(None, nullable=True)
     model_config = ConfigDict(from_attributes=True)
+
+    @field_validator("pinned_peer_cert_sha256", mode="after")
+    def validate_pinned_cert(cls, v):
+        if v:
+            v = v.strip().lower()
+            if len(v) != 64 or not all(c in '0123456789abcdef' for c in v):
+                raise ValueError("pinned_peer_cert_sha256 must be a 64-character hex SHA-256 hash")
+        return v
 
     @field_validator("remark", mode="after")
     def validate_remark(cls, v):

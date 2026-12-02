@@ -180,9 +180,6 @@ class UserCreate(User):
                     if tag not in xray.config.inbounds_by_tag:
                         raise ValueError(f"Inbound {tag} doesn't exist")
 
-            # elif isinstance(tags, list) and not tags:
-            #     raise ValueError(f"{proxy_type} inbounds cannot be empty")
-
             else:
                 inbounds[proxy_type] = [
                     i["tag"]
@@ -249,10 +246,6 @@ class UserModify(User):
         # so inbounds particularly can be modified
         if inbounds:
             for proxy_type, tags in inbounds.items():
-
-                # if not tags:
-                #     raise ValueError(f"{proxy_type} inbounds cannot be empty")
-
                 for tag in tags:
                     if tag not in xray.config.inbounds_by_tag:
                         raise ValueError(f"Inbound {tag} doesn't exist")

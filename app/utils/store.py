@@ -15,33 +15,6 @@ class MemoryStorage:
         self._data.clear()
 
 
-class ListStorage(list):
-    def __init__(self, update_func):
-        super().__init__()
-        self.update_func = update_func
-
-    def __getitem__(self, index):
-        if not self:
-            self.update()
-
-        return super().__getitem__(index)
-
-    def __iter__(self):
-        if not self:
-            self.update()
-
-        return super().__iter__()
-
-    def __str__(self):
-        if not self:
-            self.update()
-
-        return super().__str__()
-
-    def update(self):
-        self.update_func(self)
-
-
 class DictStorage(dict):
     def __init__(self, update_func):
         super().__init__()

@@ -1,5 +1,6 @@
 import atexit
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -13,6 +14,11 @@ statics_dir = build_dir / 'statics'
 
 
 def build():
+    if not shutil.which('npm'):
+        if (build_dir / 'index.html').is_file():
+            return
+        raise RuntimeError("npm is not installed and prebuilt dashboard was not found in 'build/'")
+
     proc = subprocess.Popen(
         ['npm', 'run', 'build', '--',  '--outDir', build_dir, '--assetsDir', 'statics'],
         env={**os.environ, 'VITE_BASE_API': VITE_BASE_API},
@@ -53,7 +59,11 @@ def run_build():
 
 @app.on_event("startup")
 def startup():
-    if DEBUG:
-        run_dev()
-    else:
-        run_build()
+    if DEBUG and (base_dir / 'node_modules').is_dir() and shutil.which('npm'):
+        try:
+            run_dev()
+            return
+        except Exception:
+            pass
+
+    run_build()

@@ -1,7 +1,7 @@
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from .base import Base, SessionLocal, engine  # noqa
+from .base import Base, SessionLocal  # noqa
 
 
 class GetDB:  # Context Manager

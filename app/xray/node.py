@@ -148,6 +148,11 @@ class ReSTXRayNode:
         return self._api
 
     def connect(self):
+        if getattr(self, '_node_certfile', None):
+            try:
+                self._node_certfile.close()
+            except Exception:
+                pass
         self._node_cert = ssl.get_server_certificate((self.address, self.port))
         self._node_certfile = string_to_temp_file(self._node_cert)
         self.session.verify = self._node_certfile.name
@@ -156,8 +161,17 @@ class ReSTXRayNode:
         self._session_id = res['session_id']
 
     def disconnect(self):
-        self.make_request("/disconnect", timeout=3)
+        try:
+            self.make_request("/disconnect", timeout=3)
+        except Exception:
+            pass
         self._session_id = None
+        if getattr(self, '_node_certfile', None):
+            try:
+                self._node_certfile.close()
+            except Exception:
+                pass
+            self._node_certfile = None
 
     def get_version(self):
         res = self.make_request("/", timeout=3)
@@ -335,6 +349,11 @@ class RPyCXRayNode:
         tries = 0
         while True:
             tries += 1
+            if getattr(self, '_node_certfile', None):
+                try:
+                    self._node_certfile.close()
+                except Exception:
+                    pass
             self._node_cert = ssl.get_server_certificate((self.address, self.port))
             self._node_certfile = string_to_temp_file(self._node_cert)
             conn = rpyc.ssl_connect(self.address,
@@ -504,12 +523,11 @@ class XRayNode:
 
         # trying to detect what's the server of node
         try:
-            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            s.settimeout(1)
-            s.connect((address, port))
-            s.send(b'HEAD / HTTP/1.0\r\n\r\n')
-            s.recv(1024)
-            s.close()
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(1)
+                s.connect((address, port))
+                s.send(b'HEAD / HTTP/1.0\r\n\r\n')
+                s.recv(1024)
             # it might be uvicorn
             return ReSTXRayNode(
                 address=address,

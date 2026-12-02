@@ -33,16 +33,13 @@ def send(data: List[Dict[Any, Any]]) -> bool:
     for webhook in WEBHOOK_ADDRESS:
         result = send_req(w_address=webhook, data=data)
         result_list.append(result)
-    if True in result_list:
-        return True
-    else:
-        return False
+    return any(result_list)
 
 
 def send_req(w_address: str, data):
     try:
         logger.debug(f"Sending {len(data)} webhook updates to {w_address}")
-        r = session.post(w_address, json=data, headers=headers)
+        r = session.post(w_address, json=data, headers=headers, timeout=10)
         if r.ok:
             return True
         logger.error(r)
@@ -56,15 +53,17 @@ def send_notifications():
         return
 
     notifications_to_send = list()
+    now_ts = dt.utcnow().timestamp()
     try:
-        while (notification := queue.popleft()):
-            if (notification.tries > NUMBER_OF_RECURRENT_NOTIFICATIONS):
+        for _ in range(len(queue)):
+            notification = queue.popleft()
+            if notification.tries > NUMBER_OF_RECURRENT_NOTIFICATIONS:
                 continue
-            if notification.send_at > dt.utcnow().timestamp():
+            if notification.send_at > now_ts:
                 queue.append(notification)  # add it to the queue again for the next check
                 continue
             notifications_to_send.append(notification)
-    except IndexError:  # if the queue is empty
+    except IndexError:  # safety fallback
         pass
 
     if not notifications_to_send:

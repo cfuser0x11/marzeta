@@ -7,7 +7,13 @@ export type Status =
   | "error"
   | "connecting"
   | "connected";
-export type ProxyKeys = ("vmess" | "vless" | "trojan" | "shadowsocks")[];
+export type ProxyKeys = (
+  | "vmess"
+  | "vless"
+  | "trojan"
+  | "shadowsocks"
+  | "hysteria2"
+)[];
 export type ProxyType = {
   vmess?: {
     id?: string;
@@ -22,6 +28,9 @@ export type ProxyType = {
   shadowsocks?: {
     password?: string;
     method?: string;
+  };
+  hysteria2?: {
+    password?: string;
   };
 };
 
@@ -66,7 +75,7 @@ export type UserCreate = Pick<
 >;
 
 export type UserApi = {
-  discord_webook: string;
+  discord_webhook: string;
   is_sudo: boolean;
   telegram_id: number | string;
   username: string;

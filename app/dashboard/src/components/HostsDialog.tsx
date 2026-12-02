@@ -148,6 +148,10 @@ const hostsSchema = z.record(
       is_disabled: z.boolean().default(true),
       fragment_setting: z.string().nullable(),
       noise_setting: z.string().nullable(),
+      pinned_peer_cert_sha256: z.string().nullable().optional(),
+      verify_peer_cert_by_name: z.string().nullable().optional(),
+      ech_setting: z.string().nullable().optional(),
+      finalmask_setting: z.string().nullable().optional(),
       random_user_agent: z.boolean().default(false),
       security: z.string(),
       alpn: z.string(),
@@ -209,6 +213,10 @@ const AccordionInbound: FC<AccordionInboundType> = ({
       is_disabled: false,
       fragment_setting: "",
       noise_setting: "",
+      pinned_peer_cert_sha256: "",
+      verify_peer_cert_by_name: "",
+      ech_setting: "",
+      finalmask_setting: "",
       random_user_agent: false,
       security: "inbound_default",
       alpn: "",
@@ -1065,6 +1073,118 @@ const AccordionInbound: FC<AccordionInboundType> = ({
                                   }
                                 </Error>
                               )}
+                          </FormControl>
+
+                          <FormControl
+                            isInvalid={
+                              !!(
+                                accordionErrors &&
+                                accordionErrors[index]?.pinned_peer_cert_sha256
+                              )
+                            }
+                          >
+                            <FormLabel
+                              display="flex"
+                              pb={1}
+                              alignItems="center"
+                              gap={1}
+                              justifyContent="space-between"
+                              m="0"
+                            >
+                              <span>{t("hostsDialog.pinnedPeerCert")}</span>
+                            </FormLabel>
+                            <Input
+                              size="sm"
+                              borderRadius="4px"
+                              placeholder="SHA256 hex (64 chars) or base64"
+                              {...form.register(
+                                hostKey + "." + index + ".pinned_peer_cert_sha256"
+                              )}
+                            />
+                          </FormControl>
+
+                          <FormControl
+                            isInvalid={
+                              !!(
+                                accordionErrors &&
+                                accordionErrors[index]?.verify_peer_cert_by_name
+                              )
+                            }
+                          >
+                            <FormLabel
+                              display="flex"
+                              pb={1}
+                              alignItems="center"
+                              gap={1}
+                              justifyContent="space-between"
+                              m="0"
+                            >
+                              <span>{t("hostsDialog.verifyPeerCertByName")}</span>
+                            </FormLabel>
+                            <Input
+                              size="sm"
+                              borderRadius="4px"
+                              placeholder="e.g. example.com"
+                              {...form.register(
+                                hostKey + "." + index + ".verify_peer_cert_by_name"
+                              )}
+                            />
+                          </FormControl>
+
+                          <FormControl
+                            isInvalid={
+                              !!(
+                                accordionErrors &&
+                                accordionErrors[index]?.ech_setting
+                              )
+                            }
+                          >
+                            <FormLabel
+                              display="flex"
+                              pb={1}
+                              alignItems="center"
+                              gap={1}
+                              justifyContent="space-between"
+                              m="0"
+                            >
+                              <span>{t("hostsDialog.ech")}</span>
+                            </FormLabel>
+                            <Input
+                              size="sm"
+                              borderRadius="4px"
+                              placeholder="Force query domain or base64 config"
+                              {...form.register(
+                                hostKey + "." + index + ".ech_setting"
+                              )}
+                            />
+                          </FormControl>
+
+                          <FormControl
+                            isInvalid={
+                              !!(
+                                accordionErrors &&
+                                accordionErrors[index]?.finalmask_setting
+                              )
+                            }
+                          >
+                            <FormLabel
+                              display="flex"
+                              pb={1}
+                              alignItems="center"
+                              gap={1}
+                              justifyContent="space-between"
+                              m="0"
+                            >
+                              <span>{t("hostsDialog.finalmask")}</span>
+                            </FormLabel>
+                            <Input
+                              size="sm"
+                              borderRadius="4px"
+                              placeholder="e.g. sudoku or mask params"
+                              {...form.register(
+                                hostKey + "." + index + ".finalmask_setting"
+                              )}
+                            />
                           </FormControl>
 
 

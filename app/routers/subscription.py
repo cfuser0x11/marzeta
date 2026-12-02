@@ -1,5 +1,24 @@
 import re
-from distutils.version import LooseVersion
+try:
+    from packaging.version import Version as LooseVersion
+except ImportError:
+    try:
+        from distutils.version import LooseVersion
+    except ImportError:
+        class LooseVersion:
+            def __init__(self, vstring=""):
+                self.vstring = str(vstring)
+                self.version = [int(p) if p.isdigit() else p for p in re.split(r'(\d+)', str(vstring)) if p]
+            def __ge__(self, other):
+                return self.version >= other.version
+            def __gt__(self, other):
+                return self.version > other.version
+            def __le__(self, other):
+                return self.version <= other.version
+            def __lt__(self, other):
+                return self.version < other.version
+            def __eq__(self, other):
+                return self.version == other.version
 
 from fastapi import APIRouter, Depends, Header, Path, Request, Response
 from fastapi.responses import HTMLResponse
@@ -58,10 +77,35 @@ def user_subscription(
 
     accept_header = request.headers.get("Accept", "")
     if "text/html" in accept_header:
+        theme_choice = "classic"
+        try:
+            from app.routers.marzeta_settings import load_persistent_settings
+            m_settings = load_persistent_settings()
+            target_theme = m_settings.subscription.page_theme.strip().lower() if m_settings.subscription.page_theme else "classic"
+            from app.plugins.manager import plugin_manager
+            if plugin_manager.is_sub_theme_enabled(target_theme):
+                theme_choice = target_theme
+            else:
+                theme_choice = "classic"
+        except Exception:
+            theme_choice = "classic"
+
+        if theme_choice and theme_choice != "classic":
+            target_template = f"subscription/{theme_choice}.html"
+            try:
+                return HTMLResponse(
+                    render_template(
+                        target_template,
+                        {"user": user, "request": request}
+                    )
+                )
+            except Exception:
+                pass
+
         return HTMLResponse(
             render_template(
                 SUBSCRIPTION_PAGE_TEMPLATE,
-                {"user": user}
+                {"user": user, "request": request}
             )
         )
 
@@ -166,11 +210,12 @@ def user_get_usage(
 def user_subscription_with_client_type(
     request: Request,
     dbuser: UserResponse = Depends(get_validated_sub),
-    client_type: str = Path(..., regex="sing-box|clash-meta|clash|outline|v2ray|v2ray-json"),
+    client_type: str = Path(..., pattern="sing-box|clash-meta|clash|outline|v2ray|v2ray-json"),
     db: Session = Depends(get_db),
     user_agent: str = Header(default="")
 ):
     """Provides a subscription link based on the specified client type (e.g., Clash, V2Ray)."""
+    crud.update_user_sub(db, dbuser, user_agent)
     user: UserResponse = UserResponse.model_validate(dbuser)
 
     response_headers = {

@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from sqlalchemy.orm import Session
 
@@ -17,7 +17,8 @@ if TYPE_CHECKING:
     from app.db.models import User
 
 
-def add_notification_reminders(db: Session, user: "User", now: datetime = datetime.utcnow()) -> None:
+def add_notification_reminders(db: Session, user: "User", now: Optional[datetime] = None) -> None:
+    now = now or datetime.utcnow()
     if user.data_limit:
         usage_percent = calculate_usage_percent(user.used_traffic, user.data_limit)
 
@@ -61,15 +62,13 @@ def review():
             expired = user.expire and user.expire <= now_ts
 
             if (limited or expired) and user.next_plan is not None:
-                if user.next_plan is not None:
+                if user.next_plan.fire_on_either:
+                    reset_user_by_next_report(db, user)
+                    continue
 
-                    if user.next_plan.fire_on_either:
-                        reset_user_by_next_report(db, user)
-                        continue
-
-                    elif limited and expired:
-                        reset_user_by_next_report(db, user)
-                        continue
+                elif limited and expired:
+                    reset_user_by_next_report(db, user)
+                    continue
 
             if limited:
                 status = UserStatus.limited

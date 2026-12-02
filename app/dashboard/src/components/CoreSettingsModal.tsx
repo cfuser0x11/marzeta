@@ -25,7 +25,7 @@ import {
   ArrowPathIcon,
   ArrowsPointingInIcon,
   ArrowsPointingOutIcon,
-  Cog6ToothIcon,
+  CubeTransparentIcon,
 } from "@heroicons/react/24/outline";
 import { joinPaths } from "@remix-run/router";
 import classNames from "classnames";
@@ -46,7 +46,7 @@ import { useNodesQuery } from "contexts/NodesContext";
 
 export const MAX_NUMBER_OF_LOGS = 500;
 
-const UsageIcon = chakra(Cog6ToothIcon, {
+const UsageIcon = chakra(CubeTransparentIcon, {
   baseStyle: {
     w: 5,
     h: 5,
@@ -151,7 +151,7 @@ const CoreSettingModalContent: FC = () => {
   useEffect(() => {
     if (isEditingCore) fetchCoreSettings();
   }, [isEditingCore]);
-  "".startsWith;
+
   const scrollShouldStayOnEnd = useRef(true);
   const updateLogs = useCallback(
     debounce((logs: string[]) => {
@@ -314,7 +314,7 @@ const CoreSettingModalContent: FC = () => {
                     })}
                 </Select>
               )}
-              <FormLabel className="w-au">{t("core.logs")}</FormLabel>
+              <FormLabel className="w-auto">{t("core.logs")}</FormLabel>
             </HStack>
             <Text as={FormLabel}>{t(`core.socket.${status}`)}</Text>
           </HStack>

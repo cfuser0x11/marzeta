@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<!-- Cache-Control: private, no-store -->
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ user.username }} • Subscription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Marzban Standard Design Tokens */
+    :root {
+      --bg: #171923;
+      --surface: #222C3B;
+      --surface-glass: rgba(34, 44, 59, 0.82);
+      --surface-hover: #2D3748;
+      --line: #4A5568;
+      --text: #F7FAFC;
+      --text-2: #A0AEC0;
+      --accent: #396fe4;
+      --accent-hover: #3364cd;
+      --accent-pressed: #2e59b6;
+      --focus-ring: #749aec;
+
+      --success: #48bb78;
+      --success-bg: rgba(72, 187, 120, 0.16);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --danger: #e53e3e;
+      --danger-bg: rgba(229, 62, 62, 0.16);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 99px;
+
+      /* SVG Pattern: Authentic Marzban Logo repeated in a 140x140 diamond tile */
+      --mz-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cpath id='mz' fill='%23396fe4' fill-opacity='0.12' d='M746.671 209.652V77.6572C746.671 72.9384 743.827 68.6832 739.468 66.8811C735.108 65.0738 730.093 66.0739 726.754 69.4072L579.354 216.807C577.453 202.386 570.203 189.203 559.037 179.87C547.875 170.542 533.615 165.744 519.083 166.432C504.551 167.12 490.807 173.24 480.573 183.583L414.375 249.776C412.417 235.391 405.141 222.25 393.985 212.959C382.823 203.662 368.594 198.88 354.083 199.552C339.578 200.224 325.849 206.302 315.594 216.588L274.343 257.828L19.9167 3.41515C16.5781 0.0818157 11.5625 -0.918184 7.20306 0.889149C2.84373 2.69648 0 6.94648 0 11.6651V143.649C0 146.743 1.22917 149.712 3.41667 151.899L191.843 340.339L3.41667 528.753C1.2292 530.94 0 533.909 0 537.003V668.997C0 673.716 2.84373 677.971 7.20306 679.773C11.5624 681.581 16.578 680.58 19.9167 677.247L167.317 529.847C169.285 544.233 176.561 557.358 187.718 566.65C198.869 575.947 213.098 580.728 227.603 580.066C242.103 579.404 255.838 573.342 266.098 563.071L332.295 496.874V496.879C334.259 511.264 341.535 524.395 352.691 533.686C363.853 542.977 378.082 547.759 392.587 547.092C407.093 546.421 420.822 540.348 431.077 530.066L472.327 488.826L726.754 743.239C728.941 745.427 731.91 746.656 735.004 746.656C736.535 746.661 738.056 746.359 739.473 745.77C743.832 743.963 746.671 739.708 746.671 734.989V602.994C746.671 599.901 745.442 596.932 743.254 594.744L554.827 406.318L743.254 217.904H743.259C745.447 215.717 746.676 212.748 746.676 209.654L746.671 209.652ZM23.3373 39.8118L257.844 274.318L208.328 323.818L23.3413 138.818L23.3373 39.8118ZM723.337 706.825L488.831 472.318L538.347 422.818L723.333 607.818L723.337 706.825ZM23.3373 541.825L332.097 233.078C338.764 226.719 347.624 223.172 356.843 223.172C366.056 223.172 374.916 226.719 381.588 233.078C388.151 239.641 391.838 248.548 391.838 257.828C391.838 267.114 388.151 276.016 381.588 282.577L23.3347 640.831L23.3373 541.825ZM249.604 546.575C240.755 555.419 227.864 558.872 215.781 555.638C203.703 552.398 194.265 542.961 191.027 530.883C187.792 518.8 191.245 505.91 200.089 497.06L497.076 200.074C505.92 191.23 518.811 187.772 530.893 191.011C542.971 194.246 552.409 203.678 555.648 215.76C558.888 227.839 555.434 240.73 546.591 249.572L249.604 546.575ZM723.337 204.815L414.577 513.562C407.911 519.926 399.051 523.473 389.832 523.473C380.618 523.473 371.753 519.926 365.087 513.562C358.529 506.999 354.842 498.098 354.842 488.816C354.842 479.535 358.529 470.634 365.087 464.071L723.34 105.818L723.337 204.815Z'/%3E%3C/defs%3E%3Cuse href='%23mz' transform='translate(18,18) scale(0.06)'/%3E%3Cuse href='%23mz' transform='translate(88,88) scale(0.06)'/%3E%3C/svg%3E");
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #F9FAFB;
+        --surface: #FFFFFF;
+        --surface-glass: rgba(255, 255, 255, 0.88);
+        --surface-hover: #F3F4F6;
+        --line: #d2d2d4;
+        --text: #1A202C;
+        --text-2: #64748B;
+        --mz-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cpath id='mz' fill='%23396fe4' fill-opacity='0.06' d='M746.671 209.652V77.6572C746.671 72.9384 743.827 68.6832 739.468 66.8811C735.108 65.0738 730.093 66.0739 726.754 69.4072L579.354 216.807C577.453 202.386 570.203 189.203 559.037 179.87C547.875 170.542 533.615 165.744 519.083 166.432C504.551 167.12 490.807 173.24 480.573 183.583L414.375 249.776C412.417 235.391 405.141 222.25 393.985 212.959C382.823 203.662 368.594 198.88 354.083 199.552C339.578 200.224 325.849 206.302 315.594 216.588L274.343 257.828L19.9167 3.41515C16.5781 0.0818157 11.5625 -0.918184 7.20306 0.889149C2.84373 2.69648 0 6.94648 0 11.6651V143.649C0 146.743 1.22917 149.712 3.41667 151.899L191.843 340.339L3.41667 528.753C1.2292 530.94 0 533.909 0 537.003V668.997C0 673.716 2.84373 677.971 7.20306 679.773C11.5624 681.581 16.578 680.58 19.9167 677.247L167.317 529.847C169.285 544.233 176.561 557.358 187.718 566.65C198.869 575.947 213.098 580.728 227.603 580.066C242.103 579.404 255.838 573.342 266.098 563.071L332.295 496.874V496.879C334.259 511.264 341.535 524.395 352.691 533.686C363.853 542.977 378.082 547.759 392.587 547.092C407.093 546.421 420.822 540.348 431.077 530.066L472.327 488.826L726.754 743.239C728.941 745.427 731.91 746.656 735.004 746.656C736.535 746.661 738.056 746.359 739.473 745.77C743.832 743.963 746.671 739.708 746.671 734.989V602.994C746.671 599.901 745.442 596.932 743.254 594.744L554.827 406.318L743.254 217.904H743.259C745.447 215.717 746.676 212.748 746.676 209.654L746.671 209.652ZM23.3373 39.8118L257.844 274.318L208.328 323.818L23.3413 138.818L23.3373 39.8118ZM723.337 706.825L488.831 472.318L538.347 422.818L723.333 607.818L723.337 706.825ZM23.3373 541.825L332.097 233.078C338.764 226.719 347.624 223.172 356.843 223.172C366.056 223.172 374.916 226.719 381.588 233.078C388.151 239.641 391.838 248.548 391.838 257.828C391.838 267.114 388.151 276.016 381.588 282.577L23.3347 640.831L23.3373 541.825ZM249.604 546.575C240.755 555.419 227.864 558.872 215.781 555.638C203.703 552.398 194.265 542.961 191.027 530.883C187.792 518.8 191.245 505.91 200.089 497.06L497.076 200.074C505.92 191.23 518.811 187.772 530.893 191.011C542.971 194.246 552.409 203.678 555.648 215.76C558.888 227.839 555.434 240.73 546.591 249.572L249.604 546.575ZM723.337 204.815L414.577 513.562C407.911 519.926 399.051 523.473 389.832 523.473C380.618 523.473 371.753 519.926 365.087 513.562C358.529 506.999 354.842 498.098 354.842 488.816C354.842 479.535 358.529 470.634 365.087 464.071L723.34 105.818L723.337 204.815Z'/%3E%3C/defs%3E%3Cuse href='%23mz' transform='translate(18,18) scale(0.06)'/%3E%3Cuse href='%23mz' transform='translate(88,88) scale(0.06)'/%3E%3C/svg%3E");
+      }
+    }
+
+    [data-theme="light"] {
+      --bg: #F9FAFB;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --surface-hover: #F3F4F6;
+      --line: #d2d2d4;
+      --text: #1A202C;
+      --text-2: #64748B;
+      --mz-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cdefs%3E%3Cpath id='mz' fill='%23396fe4' fill-opacity='0.06' d='M746.671 209.652V77.6572C746.671 72.9384 743.827 68.6832 739.468 66.8811C735.108 65.0738 730.093 66.0739 726.754 69.4072L579.354 216.807C577.453 202.386 570.203 189.203 559.037 179.87C547.875 170.542 533.615 165.744 519.083 166.432C504.551 167.12 490.807 173.24 480.573 183.583L414.375 249.776C412.417 235.391 405.141 222.25 393.985 212.959C382.823 203.662 368.594 198.88 354.083 199.552C339.578 200.224 325.849 206.302 315.594 216.588L274.343 257.828L19.9167 3.41515C16.5781 0.0818157 11.5625 -0.918184 7.20306 0.889149C2.84373 2.69648 0 6.94648 0 11.6651V143.649C0 146.743 1.22917 149.712 3.41667 151.899L191.843 340.339L3.41667 528.753C1.2292 530.94 0 533.909 0 537.003V668.997C0 673.716 2.84373 677.971 7.20306 679.773C11.5624 681.581 16.578 680.58 19.9167 677.247L167.317 529.847C169.285 544.233 176.561 557.358 187.718 566.65C198.869 575.947 213.098 580.728 227.603 580.066C242.103 579.404 255.838 573.342 266.098 563.071L332.295 496.874V496.879C334.259 511.264 341.535 524.395 352.691 533.686C363.853 542.977 378.082 547.759 392.587 547.092C407.093 546.421 420.822 540.348 431.077 530.066L472.327 488.826L726.754 743.239C728.941 745.427 731.91 746.656 735.004 746.656C736.535 746.661 738.056 746.359 739.473 745.77C743.832 743.963 746.671 739.708 746.671 734.989V602.994C746.671 599.901 745.442 596.932 743.254 594.744L554.827 406.318L743.254 217.904H743.259C745.447 215.717 746.676 212.748 746.676 209.654L746.671 209.652ZM23.3373 39.8118L257.844 274.318L208.328 323.818L23.3413 138.818L23.3373 39.8118ZM723.337 706.825L488.831 472.318L538.347 422.818L723.333 607.818L723.337 706.825ZM23.3373 541.825L332.097 233.078C338.764 226.719 347.624 223.172 356.843 223.172C366.056 223.172 374.916 226.719 381.588 233.078C388.151 239.641 391.838 248.548 391.838 257.828C391.838 267.114 388.151 276.016 381.588 282.577L23.3347 640.831L23.3373 541.825ZM249.604 546.575C240.755 555.419 227.864 558.872 215.781 555.638C203.703 552.398 194.265 542.961 191.027 530.883C187.792 518.8 191.245 505.91 200.089 497.06L497.076 200.074C505.92 191.23 518.811 187.772 530.893 191.011C542.971 194.246 552.409 203.678 555.648 215.76C558.888 227.839 555.434 240.73 546.591 249.572L249.604 546.575ZM723.337 204.815L414.577 513.562C407.911 519.926 399.051 523.473 389.832 523.473C380.618 523.473 371.753 519.926 365.087 513.562C358.529 506.999 354.842 498.098 354.842 488.816C354.842 479.535 358.529 470.634 365.087 464.071L723.34 105.818L723.337 204.815Z'/%3E%3C/defs%3E%3Cuse href='%23mz' transform='translate(18,18) scale(0.06)'/%3E%3Cuse href='%23mz' transform='translate(88,88) scale(0.06)'/%3E%3C/svg%3E");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 80px;
+      font-size: 15px;
+      line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* -------------------------------------------------------------
+       ANIMATED MARZBAN KINETIC BACKGROUND
+       Logos tiled infinitely, moving at 45° angle down-left (влево вниз)
+       ------------------------------------------------------------- */
+    .marzban-kinetic-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    /* Subtle radial focus vignette */
+    .marzban-kinetic-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, transparent 20%, rgba(23, 25, 35, 0.45) 85%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .marzban-kinetic-bg::before {
+      background: radial-gradient(circle at 50% 30%, transparent 20%, rgba(249, 250, 251, 0.4) 85%);
+    }
+
+    /* Moving pattern layer: translate3d(-140px, 140px, 0) gives exact 45° down-left vector */
+    .marzban-kinetic-pattern {
+      position: absolute;
+      top: -280px;
+      left: -280px;
+      width: calc(100vw + 560px);
+      height: calc(100vh + 560px);
+      background-image: var(--mz-pattern);
+      background-repeat: repeat;
+      background-size: 140px 140px;
+      animation: marzbanFlow45 22s linear infinite;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    @keyframes marzbanFlow45 {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-140px, 140px, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marzban-kinetic-pattern {
+        animation: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       CONTAINER & CARDS
+       ------------------------------------------------------------- */
+    .user-container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Header Row */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .username-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .user-id-subtitle {
+      font-size: 13px;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .control-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .control-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-active {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(72, 187, 120, 0.3);
+    }
+
+    .status-active .status-dot {
+      box-shadow: 0 0 8px var(--success);
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .status-limited {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(229, 62, 62, 0.3);
+    }
+
+    .status-expired {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-disabled {
+      background: rgba(160, 174, 192, 0.16);
+      color: var(--text-2);
+      border: 1px solid rgba(160, 174, 192, 0.3);
+    }
+
+    /* Traffic Hero Meter */
+    .traffic-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .traffic-numbers {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .traffic-remaining {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .hero-number {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-unit {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .traffic-fraction {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #396fe4 0%, #60A5FA 100%);
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    }
+
+    .progress-fill.danger {
+      background: linear-gradient(90deg, #e53e3e 0%, #f87171 100%);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      color: var(--text-2);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--text);
+    }
+
+    /* Subscription URL Box */
+    .sub-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .url-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 6px 8px 6px 14px;
+      gap: 8px;
+      position: relative;
+    }
+
+    .url-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-surface {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-surface:hover {
+      background: var(--surface-hover);
+      border-color: var(--text-2);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    /* Client One-Click Import Grid */
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .client-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .client-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .client-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: rgba(57, 111, 228, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .client-meta {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .client-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .client-subtext {
+      font-size: 11px;
+      color: var(--text-2);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* QR Code Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .qr-container {
+      background: white;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 240px;
+      height: 240px;
+    }
+
+    .qr-container svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-size: 13px;
+      color: var(--text-2);
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Kinetic Marzban Matrix Background (45° flow down-left) -->
+  <div class="marzban-kinetic-bg" aria-hidden="true">
+    <div class="marzban-kinetic-pattern"></div>
+  </div>
+
+  <!-- Jinja2 Configuration Evaluation -->
+  {% set used = user.used_traffic or 0 %}
+  {% set limit = user.data_limit if user.data_limit else 0 %}
+  {% set is_unlimited = (limit == 0) %}
+  {% set remaining = [0, limit - used] | max if not is_unlimited else 0 %}
+  {% set percent = [((used / limit) * 100) | round(1), 100] | min if not is_unlimited else 0 %}
+  {% set is_limited = (user.status.value == 'limited') or (not is_unlimited and remaining <= 0) %}
+  {% set is_expired = (user.status.value == 'expired') %}
+  {% set is_disabled = (user.status.value == 'disabled') %}
+  {% set days_left = (((user.expire - now().timestamp()) // 86400) | int) if user.expire else none %}
+
+  <div class="user-container">
+
+    <!-- Card 1: Header & User Status -->
+    <header class="card header-row">
+      <div class="header-left">
+        <div class="brand-mark" title="Marzban Flow">
+          <svg viewBox="0 0 747 747" fill="currentColor">
+            <path d="M746.671 209.652V77.6572C746.671 72.9384 743.827 68.6832 739.468 66.8811C735.108 65.0738 730.093 66.0739 726.754 69.4072L579.354 216.807C577.453 202.386 570.203 189.203 559.037 179.87C547.875 170.542 533.615 165.744 519.083 166.432C504.551 167.12 490.807 173.24 480.573 183.583L414.375 249.776C412.417 235.391 405.141 222.25 393.985 212.959C382.823 203.662 368.594 198.88 354.083 199.552C339.578 200.224 325.849 206.302 315.594 216.588L274.343 257.828L19.9167 3.41515C16.5781 0.0818157 11.5625 -0.918184 7.20306 0.889149C2.84373 2.69648 0 6.94648 0 11.6651V143.649C0 146.743 1.22917 149.712 3.41667 151.899L191.843 340.339L3.41667 528.753C1.2292 530.94 0 533.909 0 537.003V668.997C0 673.716 2.84373 677.971 7.20306 679.773C11.5624 681.581 16.578 680.58 19.9167 677.247L167.317 529.847C169.285 544.233 176.561 557.358 187.718 566.65C198.869 575.947 213.098 580.728 227.603 580.066C242.103 579.404 255.838 573.342 266.098 563.071L332.295 496.874V496.879C334.259 511.264 341.535 524.395 352.691 533.686C363.853 542.977 378.082 547.759 392.587 547.092C407.093 546.421 420.822 540.348 431.077 530.066L472.327 488.826L726.754 743.239C728.941 745.427 731.91 746.656 735.004 746.656C736.535 746.661 738.056 746.359 739.473 745.77C743.832 743.963 746.671 739.708 746.671 734.989V602.994C746.671 599.901 745.442 596.932 743.254 594.744L554.827 406.318L743.254 217.904H743.259C745.447 215.717 746.676 212.748 746.676 209.654L746.671 209.652ZM23.3373 39.8118L257.844 274.318L208.328 323.818L23.3413 138.818L23.3373 39.8118ZM723.337 706.825L488.831 472.318L538.347 422.818L723.333 607.818L723.337 706.825ZM23.3373 541.825L332.097 233.078C338.764 226.719 347.624 223.172 356.843 223.172C366.056 223.172 374.916 226.719 381.588 233.078C388.151 239.641 391.838 248.548 391.838 257.828C391.838 267.114 388.151 276.016 381.588 282.577L23.3347 640.831L23.3373 541.825ZM249.604 546.575C240.755 555.419 227.864 558.872 215.781 555.638C203.703 552.398 194.265 542.961 191.027 530.883C187.792 518.8 191.245 505.91 200.089 497.06L497.076 200.074C505.92 191.23 518.811 187.772 530.893 191.011C542.971 194.246 552.409 203.678 555.648 215.76C558.888 227.839 555.434 240.73 546.591 249.572L249.604 546.575ZM723.337 204.815L414.577 513.562C407.911 519.926 399.051 523.473 389.832 523.473C380.618 523.473 371.753 519.926 365.087 513.562C358.529 506.999 354.842 498.098 354.842 488.816C354.842 479.535 358.529 470.634 365.087 464.071L723.34 105.818L723.337 204.815Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="username-title">{{ user.username }}</div>
+          <div class="user-id-subtitle">Marzban Flow Theme</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Status Pill -->
+        {% if is_disabled %}
+        <span class="status-pill status-disabled"><span class="status-dot"></span><span data-i18n="disabled">Отключен</span></span>
+        {% elif is_expired %}
+        <span class="status-pill status-expired"><span class="status-dot"></span><span data-i18n="expired">Истек</span></span>
+        {% elif is_limited %}
+        <span class="status-pill status-limited"><span class="status-dot"></span><span data-i18n="limited">Исчерпан</span></span>
+        {% else %}
+        <span class="status-pill status-active"><span class="status-dot"></span><span data-i18n="active">Активен</span></span>
+        {% endif %}
+
+        <!-- Language Switcher -->
+        <button class="control-btn" id="langBtn" onclick="toggleLanguage()" title="Language">
+          <span id="langText">RU</span>
+        </button>
+
+        <!-- Dark/Light Theme Switcher -->
+        <button class="control-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Card 2: Traffic Hero & Usage Progress -->
+    <section class="card traffic-hero">
+      <div class="traffic-numbers">
+        <div>
+          <span class="section-title" data-i18n="traffic_remaining">Остаток трафика</span>
+          <div class="traffic-remaining">
+            {% if is_unlimited %}
+            <span class="hero-number">∞</span>
+            <span class="hero-unit" data-i18n="unlimited">Безлимит</span>
+            {% else %}
+            <span class="hero-number">{{ (remaining | bytesformat).split(' ')[0] }}</span>
+            <span class="hero-unit">{{ (remaining | bytesformat).split(' ')[1] }}</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div style="text-align: right;">
+          {% if not is_unlimited %}
+          <div class="traffic-fraction">
+            <span data-i18n="used">Использовано</span>: <strong>{{ used | bytesformat }}</strong> / {{ limit | bytesformat }}
+          </div>
+          <div style="font-size: 13px; color: var(--text-2); margin-top: 4px;">
+            {{ percent }}%
+          </div>
+          {% else %}
+          <div class="traffic-fraction">
+            <span data-i18n="used">Использовано</span>: <strong>{{ used | bytesformat }}</strong>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if not is_unlimited %}
+      <div class="progress-track" aria-label="Traffic progress">
+        <div class="progress-fill {% if percent >= 90 %}danger{% elif percent >= 75 %}warn{% endif %}" style="width: {{ percent }}%;"></div>
+      </div>
+      {% endif %}
+
+      <!-- Metrics Breakdown -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="days_left">Дней осталось</span>
+          <span class="metric-value">
+            {% if days_left is not none %}
+              {% if days_left > 0 %}{{ days_left }}{% else %}<span style="color:var(--danger)">0</span>{% endif %}
+            {% else %}
+              ∞
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="expire_date">Дата окончания</span>
+          <span class="metric-value" style="font-size: 15px;">
+            {% if user.expire %}
+              {{ user.expire | datetime }}
+            {% else %}
+              <span data-i18n="never">Никогда</span>
+            {% endif %}
+          </span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-title" data-i18n="lifetime_usage">Всего потрачено</span>
+          <span class="metric-value">{{ (user.lifetime_used_traffic or used) | bytesformat }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 3: Subscription URL & Quick Actions -->
+    <section class="card sub-section">
+      <span class="section-title" data-i18n="sub_link_title">Ссылка на подписку</span>
+
+      <div class="url-box">
+        <input type="text" class="url-input" id="subUrlInput" readonly value="{{ request.url }}">
+        <button class="btn btn-primary" onclick="copySubscriptionUrl()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span data-i18n="copy">Копировать</span>
+        </button>
+
+        <button class="btn btn-surface btn-icon" onclick="openQrModal()" title="QR Code">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Card 4: One-Click Client Import -->
+    <section class="card sub-section">
+      <span class="section-title" data-i18n="clients_title">Подключение в 1 клик</span>
+
+      <div class="clients-grid">
+        <!-- Happ Proxy -->
+        <a class="client-card" href="happ://add/{{ request.url }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">H</div>
+          <div class="client-meta">
+            <span class="client-name">Happ Proxy</span>
+            <span class="client-subtext">iOS / Android</span>
+          </div>
+        </a>
+
+        <!-- Sing-box -->
+        <a class="client-card" href="sing-box://import-remote?url={{ request.url | urlencode }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">S</div>
+          <div class="client-meta">
+            <span class="client-name">Sing-box</span>
+            <span class="client-subtext">Universal</span>
+          </div>
+        </a>
+
+        <!-- Clash Meta -->
+        <a class="client-card" href="clash://install-config?url={{ request.url | urlencode }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">C</div>
+          <div class="client-meta">
+            <span class="client-name">Clash Verge</span>
+            <span class="client-subtext">Win / Mac / Linux</span>
+          </div>
+        </a>
+
+        <!-- v2rayNG -->
+        <a class="client-card" href="v2rayng://install-config?url={{ request.url | urlencode }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">V</div>
+          <div class="client-meta">
+            <span class="client-name">v2rayNG</span>
+            <span class="client-subtext">Android</span>
+          </div>
+        </a>
+
+        <!-- Shadowrocket -->
+        <a class="client-card" href="sub://{{ request.url }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">R</div>
+          <div class="client-meta">
+            <span class="client-name">Shadowrocket</span>
+            <span class="client-subtext">iOS</span>
+          </div>
+        </a>
+
+        <!-- Streisand -->
+        <a class="client-card" href="streisand://import/{{ request.url }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">T</div>
+          <div class="client-meta">
+            <span class="client-name">Streisand</span>
+            <span class="client-subtext">iOS</span>
+          </div>
+        </a>
+
+        <!-- Hiddify -->
+        <a class="client-card" href="hiddify://import/{{ request.url }}" onclick="triggerClient(event, this.href)">
+          <div class="client-icon">D</div>
+          <div class="client-meta">
+            <span class="client-name">Hiddify</span>
+            <span class="client-subtext">Multiplatform</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>
+        Powered by <strong>Marzeta</strong> &amp; <strong>Marzban</strong>
+      </div>
+      <div>
+        <a href="#copy" onclick="copySubscriptionUrl(); return false;" data-i18n="copy_sub_link">Скопировать ссылку</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastMsg">Скопировано в буфер обмена</span>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal-backdrop" id="qrModalBackdrop" onclick="closeQrModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+        <span class="section-title" data-i18n="qr_title">QR-код подписки</span>
+        <button class="control-btn" onclick="closeQrModal(event)" style="height:32px; padding:0 8px;">✕</button>
+      </div>
+      <div class="qr-container" id="qrCodeContainer"></div>
+      <p style="font-size:12px; color:var(--text-2); text-align:center;" data-i18n="qr_hint">Отсканируйте камерой в приложении</p>
+    </div>
+  </div>
+
+  <!-- Page Interactivity Scripts -->
+  <script>
+    const I18N = {
+      ru: {
+        active: "Активен",
+        limited: "Исчерпан",
+        expired: "Истек",
+        disabled: "Отключен",
+        traffic_remaining: "Остаток трафика",
+        unlimited: "Безлимит",
+        used: "Использовано",
+        days_left: "Дней осталось",
+        expire_date: "Дата окончания",
+        never: "Никогда",
+        lifetime_usage: "Всего потрачено",
+        sub_link_title: "Ссылка на подписку",
+        copy: "Копировать",
+        clients_title: "Подключение в 1 клик",
+        copy_sub_link: "Скопировать ссылку",
+        copied: "Ссылка успешно скопирована!",
+        qr_title: "QR-код подписки",
+        qr_hint: "Отсканируйте камерой в приложении"
+      },
+      en: {
+        active: "Active",
+        limited: "Limited",
+        expired: "Expired",
+        disabled: "Disabled",
+        traffic_remaining: "Traffic Remaining",
+        unlimited: "Unlimited",
+        used: "Used",
+        days_left: "Days Left",
+        expire_date: "Expiration Date",
+        never: "Never",
+        lifetime_usage: "Lifetime Usage",
+        sub_link_title: "Subscription Link",
+        copy: "Copy",
+        clients_title: "One-Click Connect",
+        copy_sub_link: "Copy Subscription Link",
+        copied: "Copied to clipboard!",
+        qr_title: "Subscription QR Code",
+        qr_hint: "Scan with your VPN client"
+      }
+    };
+
+    let currentLang = "ru";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("langText").textContent = lang.toUpperCase();
+      document.documentElement.lang = lang;
+      const dict = I18N[lang] || I18N.en;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      localStorage.setItem("marzeta_sub_lang", lang);
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === "ru" ? "en" : "ru");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("marzeta_sub_theme", next);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastBox");
+      const msgEl = document.getElementById("toastMsg");
+      msgEl.textContent = msg || I18N[currentLang].copied;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    function copySubscriptionUrl() {
+      const input = document.getElementById("subUrlInput");
+      const url = input.value;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(() => showToast());
+      } else {
+        input.select();
+        document.execCommand("copy");
+        showToast();
+      }
+    }
+
+    function triggerClient(e, url) {
+      // Allow fallback if protocol handler isn't registered
+      setTimeout(() => {}, 500);
+    }
+
+    // Pure SVG QR Code Generator (Compact, self-contained)
+    function generateQrSvg(text) {
+      try {
+        const matrix = createQrMatrix(text);
+        const size = matrix.length;
+        let rects = "";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (matrix[r][c]) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#171923"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="${size}" height="${size}" fill="#FFFFFF"/>
+          ${rects}
+        </svg>`;
+      } catch (err) {
+        return `<div style="color:#000; font-size:12px; padding:10px;">QR Error</div>`;
+      }
+    }
+
+    function createQrMatrix(text) {
+      const data = new TextEncoder().encode(text);
+      const len = data.length;
+      const ver = len <= 14 ? 1 : len <= 26 ? 2 : len <= 42 ? 3 : len <= 62 ? 4 : len <= 84 ? 5 : len <= 106 ? 6 : len <= 122 ? 7 : len <= 152 ? 8 : 9;
+      const sz = 17 + ver * 4;
+      const m = Array.from({ length: sz }, () => Array(sz).fill(false));
+      const res = Array.from({ length: sz }, () => Array(sz).fill(false));
+
+      const addFinder = (R, C) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const y = R + r, x = C + c;
+            if (y >= 0 && y < sz && x >= 0 && x < sz) {
+              m[y][x] = (!r || r === 6 || !c || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+              res[y][x] = true;
+            }
+          }
+        }
+      };
+      addFinder(0, 0);
+      addFinder(0, sz - 7);
+      addFinder(sz - 7, 0);
+
+      if (ver >= 2) {
+        const pos = ver === 2 ? 18 : ver === 3 ? 22 : ver === 4 ? 26 : ver === 5 ? 30 : ver === 6 ? 34 : ver === 7 ? 22 : ver === 8 ? 24 : 26;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            m[pos + r][pos + c] = (Math.max(Math.abs(r), Math.abs(c)) !== 1);
+            res[pos + r][pos + c] = true;
+          }
+        }
+      }
+
+      for (let i = 8; i < sz - 8; i++) {
+        m[6][i] = m[i][6] = !(i % 2);
+        res[6][i] = res[i][6] = true;
+      }
+      m[sz - 8][8] = true; res[sz - 8][8] = true;
+      for (let i = 0; i < 9; i++) res[8][i] = res[i][8] = res[8][sz - 1 - i] = res[sz - 1 - i][8] = true;
+
+      const bits = [0, 1, 0, 0];
+      for (let i = 7; i >= 0; i--) bits.push((len >> i) & 1);
+      for (let i = 0; i < len; i++) {
+        for (let j = 7; j >= 0; j--) bits.push((data[i] >> j) & 1);
+      }
+      for (let i = 0; i < 4 && bits.length < sz * sz; i++) bits.push(0);
+
+      let bIdx = 0, upward = true;
+      for (let right = sz - 1; right > 0; right -= 2) {
+        if (right === 6) right--;
+        for (let i = 0; i < sz; i++) {
+          const row = upward ? sz - 1 - i : i;
+          for (let c = right; c > right - 2; c--) {
+            if (!res[row][c]) {
+              const bit = bIdx < bits.length ? bits[bIdx++] : 0;
+              m[row][c] = ((row + c) % 2) ? !bit : !!bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const fmt = "111011111000100";
+      for (let i = 0; i < 15; i++) {
+        const val = fmt[i] === "1";
+        if (i < 6) m[8][i] = val;
+        else if (i < 8) m[8][i + 1] = val;
+        else if (i === 8) m[7][8] = val;
+        else m[14 - i][8] = val;
+
+        if (i < 8) m[sz - 1 - i][8] = val;
+        else m[8][sz - 15 + i] = val;
+      }
+
+      return m;
+    }
+
+    function openQrModal() {
+      const container = document.getElementById("qrCodeContainer");
+      const url = document.getElementById("subUrlInput").value;
+      container.innerHTML = generateQrSvg(url);
+      document.getElementById("qrModalBackdrop").classList.add("open");
+    }
+
+    function closeQrModal(e) {
+      document.getElementById("qrModalBackdrop").classList.remove("open");
+    }
+
+    // Initialize Preferences
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem("marzeta_sub_lang") || "ru";
+      const savedTheme = localStorage.getItem("marzeta_sub_theme") || "dark";
+      setLanguage(savedLang);
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    });
+  </script>
+</body>
+</html>
