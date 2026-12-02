@@ -365,7 +365,7 @@ export const MarzetaPage: FC = () => {
       isMatch(t("marzeta.sub.profileTitle", "Profile Title"), "profile name") ||
       isMatch(t("marzeta.sub.supportUrl", "Support URL"), "support chat telegram") ||
       isMatch(t("marzeta.sub.pageTheme", "Subscription Page Theme"), "theme template landing page") ||
-      "subscription".includes(q) || "подписки".includes(q)
+      "subscription".includes(q)
     );
   }, [q, t]);
 
@@ -373,7 +373,7 @@ export const MarzetaPage: FC = () => {
     if (!q) return true;
     return (
       isMatch(t("marzeta.nodes.title", "Nodes"), "proxy nodes xray api port certificates") ||
-      "node".includes(q) || "узлы".includes(q) || "server".includes(q)
+      "node".includes(q) || "server".includes(q)
     );
   }, [q, t]);
 
@@ -386,7 +386,7 @@ export const MarzetaPage: FC = () => {
       isMatch(t("marzeta.notif.proxyUrl", "Proxy URL"), "socks proxy") ||
       isMatch(t("marzeta.notif.webhookAddress", "Webhook URL"), "webhook endpoint") ||
       isMatch(t("marzeta.notif.webhookSecret", "Webhook Secret"), "secret key") ||
-      "bot".includes(q) || "telegram".includes(q) || "webhook".includes(q) || "уведомления".includes(q)
+      "bot".includes(q) || "telegram".includes(q) || "webhook".includes(q) || "notifications".includes(q)
     );
   }, [q, t]);
 
@@ -403,7 +403,7 @@ export const MarzetaPage: FC = () => {
 
   const matchingThemes = useMemo(() => {
     if (!q) return allThemes;
-    return allThemes.filter((th) => isMatch(th.name, `${th.author} ${th.description}`) || "theme".includes(q) || "темы".includes(q));
+    return allThemes.filter((th) => isMatch(th.name, `${th.author} ${th.description}`) || "theme".includes(q));
   }, [q, allThemes]);
 
   const hasThemeMatches = matchingThemes.length > 0;
@@ -417,7 +417,7 @@ export const MarzetaPage: FC = () => {
       isMatch(t("marzeta.sec.docs", "API Documentation"), "swagger redoc docs") ||
       isMatch(t("marzeta.sec.autodelete", "Auto-delete Expired Users (days)"), "expired autodelete") ||
       isMatch(t("resetAllUsage", "Reset All Usages"), t("resetAllUsage.desc", "Clear bandwidth counters for all users")) ||
-      "system".includes(q) || "система".includes(q) || "reset".includes(q) || "сброс".includes(q) || "theme".includes(q) || "темы".includes(q);
+      "system".includes(q) || "reset".includes(q) || "theme".includes(q);
     return coreMatch || hasThemeMatches;
   }, [q, t, hasThemeMatches]);
 
@@ -1091,7 +1091,7 @@ export const MarzetaPage: FC = () => {
           >
             {visibleCategories.length === 0 ? (
               <Text fontSize="xs" color="gray.500" p={2} textAlign="center">
-                Нет совпадений
+                No matches
               </Text>
             ) : (
               <Flex
@@ -1167,13 +1167,13 @@ export const MarzetaPage: FC = () => {
                   <SearchIcon width={36} height={36} />
                 </Box>
                 <Text fontWeight="semibold" fontSize="lg" mb={1}>
-                  Ничего не найдено
+                  Nothing found
                 </Text>
                 <Text fontSize="sm" color="gray.500" mb={4}>
-                  По запросу "{searchQuery}" не найдено ни одной настройки.
+                  No settings found for "{searchQuery}".
                 </Text>
                 <Button size="sm" variant="outline" onClick={() => setSearchQuery("")}>
-                  Сбросить поиск
+                  Reset search
                 </Button>
               </Box>
             ) : (
