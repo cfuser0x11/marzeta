@@ -1,0 +1,63 @@
+name: CI Check
+
+on:
+  push:
+    branches:
+      - marzeta
+      - main
+      - dev
+  pull_request:
+    branches:
+      - marzeta
+      - main
+      - dev
+
+jobs:
+  backend:
+    name: Backend & Migrations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q app config.py main.py xray_api
+
+      - name: Verify Alembic migrations
+        env:
+          SQLALCHEMY_DATABASE_URL: "sqlite:///./ci_test.db"
+        run: alembic upgrade head && rm -f ci_test.db
+
+  frontend:
+    name: Dashboard Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./app/dashboard
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: app/dashboard/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and build dashboard
+        env:
+          VITE_BASE_API: "/api/"
+        run: npm run build
