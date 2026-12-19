@@ -11,12 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cfuser0x11/marzeta/actions/workflows/ci.yml" target="_blank">
-    <img src="https://img.shields.io/github/actions/workflow/status/cfuser0x11/marzeta/ci.yml?branch=marzeta&style=flat-square&label=CI" alt="CI Status" />
-  </a>
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/cfuser0x11/marzeta?style=flat-square" alt="License" />
-  </a>
+  <a href="https://github.com/cfuser0x11/marzeta/actions/workflows/ci.yml" target="_blank"><img src="https://img.shields.io/github/actions/workflow/status/cfuser0x11/marzeta/ci.yml?branch=marzeta&style=flat-square&label=CI" alt="CI Status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/cfuser0x11/marzeta?style=flat-square" alt="License" /></a>
 </p>
 
 <p align="center">
