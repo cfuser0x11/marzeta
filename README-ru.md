@@ -1,452 +1,225 @@
 <p align="center">
-  <a href="https://github.com/gozargah/marzban" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Gozargah/Marzban-docs/raw/master/screenshots/logo-dark.png">
-      <img width="160" height="160" src="https://github.com/Gozargah/Marzban-docs/raw/master/screenshots/logo-light.png">
-    </picture>
-  </a>
-</p>
-
-<h1 align="center"/>Marzban</h1>
-
-<p align="center">
-    Унифицированное решение с графическим интерфейсом, устойчивое к цензуре, на базе <a href="https://github.com/XTLS/Xray-core">Xray</a>
-</p>
-
-<br/>
-<p align="center">
-    <a href="#">
-        <img src="https://img.shields.io/github/actions/workflow/status/gozargah/marzban/build.yml?style=flat-square" />
-    </a>
-    <a href="https://hub.docker.com/r/gozargah/marzban" target="_blank">
-        <img src="https://img.shields.io/docker/pulls/gozargah/marzban?style=flat-square&logo=docker" />
-    </a>
-    <a href="#">
-        <img src="https://img.shields.io/github/license/gozargah/marzban?style=flat-square" />
-    </a>
-    <a href="https://t.me/gozargah_marzban" target="_blank">
-        <img src="https://img.shields.io/badge/telegram-group-blue?style=flat-square&logo=telegram" />
-    </a>
-    <a href="#">
-        <img src="https://img.shields.io/badge/twitter-commiunity-blue?style=flat-square&logo=twitter" />
-    </a>
-    <a href="#">
-        <img src="https://img.shields.io/github/stars/gozargah/marzban?style=social" />
-    </a>
+  <img src="./docs/assets/logo_wider_gap.svg" alt="Marzeta Logo" width="760" />
 </p>
 
 <p align="center">
- <a href="./README.md">
- English
- </a>
- /
- <a href="./README-fa.md">
- فارسی
- </a>
-  /
-  <a href="./README-zh-cn.md">
- 简体中文
- </a>
-   /
-  <a href="./README-ru.md">
- Русский
- </a>
+    Единая платформа управления прокси и обхода блокировок на базе <a href="https://github.com/XTLS/Xray-core">Xray-core</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/gozargah/marzban" target="_blank" rel="noopener noreferrer" >
-    <img src="https://github.com/Gozargah/Marzban-docs/raw/master/screenshots/preview.png" alt="Marzban screenshots" width="600" height="auto">
-  </a>
+    Построена на <a href="https://github.com/gozargah/marzban">Marzban</a> с модульным движком плагинов, Центром управления Marzeta, антицензурными функциями Xray v26+ и темами страниц подписки.
 </p>
 
-## Оглавление
+<p align="center">
+  <a href="https://github.com/cfuser0x11/marzeta/actions/workflows/ci.yml" target="_blank"><img src="https://img.shields.io/github/actions/workflow/status/cfuser0x11/marzeta/ci.yml?branch=marzeta&style=flat-square&label=CI" alt="CI Status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/cfuser0x11/marzeta?style=flat-square" alt="License" /></a>
+</p>
 
-- [Введение](#введение)
-  - [Почему Marzban?](#почему-marzban)
-    - [Функции](#функции)
+<p align="center">
+  <a href="./README.md">English</a> /
+  <a href="./README-fa.md">فارسی</a> /
+  <a href="./README-zh-cn.md">简体中文</a> /
+  <a href="./README-ru.md">Русский</a>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/preview.png" alt="Marzeta screenshots" width="760" />
+</p>
+
+## Содержание
+
+- [Обзор](#обзор)
+  - [Что нового в Marzeta](#что-нового-в-marzeta)
+  - [Основные возможности](#основные-возможности)
+- [Быстрый старт (разработка)](#быстрый-старт-разработка)
 - [Руководство по установке](#руководство-по-установке)
+- [Система плагинов](#система-плагинов)
 - [Конфигурация](#конфигурация)
-- [документация](#документация)
 - [API](#api)
-- [Backup](#backup)
-- [Telegram Bot](#telegram-bot)
-- [Marzban CLI](#marzban-cli)
-- [Marzban Node](#marzban-node)
-- [Webhook уведомления](#webhook-уведомления)
-- [Поддержка](#поддержка)
+- [Telegram-бот](#telegram-бот)
+- [CLI](#cli)
+- [Ноды](#ноды)
+- [Webhook-уведомления](#webhook-уведомления)
 - [Лицензия](#лицензия)
-- [Участники](#участники)
 
-# Введение
+# Обзор
 
-Marzban (Персидское слово "Пограничник" - произносится /mærz'ban/) — это инструмент управления прокси-серверами, который предоставляет простой и удобный пользовательский интерфейс для управления сотнями учетных записей прокси на базе [Xray-core](https://github.com/XTLS/Xray-core) и созданный с использованием Python и ReactJS.
+**Marzeta** — платформа для управления прокси, созданная на Python (FastAPI, SQLAlchemy, Alembic) и React (TypeScript, Chakra UI, Vite) на базе [Xray-core](https://github.com/XTLS/Xray-core). Она расширяет архитектуру Marzban единым Центром управления, трёхуровневым движком плагинов, антицензурными возможностями Xray v26+ и настраиваемыми страницами подписки.
 
-## Почему Marzban?
+## Что нового в Marzeta
 
-Marzban удобен в использовании, многофункционален и надежен. Он позволяет создавать различные прокси для пользователей без сложной настройки. С помощью встроенного веб-интерфейса можно контролировать, изменять и ограничивать пользователей.
+- **Центр управления Marzeta (`/#/marzeta`, `/api/marzeta/settings`)**:
+  - Единый веб-интерфейс для настройки **Подписок**, **Telegram-бота и Webhook**, параметров **Xray Core Anti-Censorship** по умолчанию и **Безопасности / Системы**.
+  - Настройки сохраняются в `marzeta_settings.json` и применяются без ручного перезапуска `.env`.
+- **Модульный движок плагинов (`/#/plugins`, `./plugins/`)**:
+  - Трёхуровневая модель прав (**Уровень 0: Theme**, **Уровень 1: Module**, **Уровень 2: Core**).
+  - Автоматическая генерация форм настроек Chakra UI из `config.json` и встроенный **Raw JSON Editor**.
+  - Автоматическое подключение FastAPI-роутеров по пути `/api/plugins/<plugin_id>/`.
+  - Подробнее см. в [руководстве по разработке плагинов](./plugins/README.md).
+- **Xray v26+ и антицензурные функции**:
+  - Поддержка протокола **Hysteria2** (`xray_api/proto/proxy/hysteria`).
+  - Настройки на уровне хоста: **Fragment** (`fragment_setting`), **Noise** (`noise_setting`), **ECH** (`ech_setting`), **Finalmask / Sudoku** (`finalmask_setting`), **Pinned Peer Cert SHA-256** (`pinned_peer_cert_sha256`), **Verify Peer Cert by Name** (`verify_peer_cert_by_name`), **Random User-Agent**, **Use SNI as Host** и **Mux**.
+- **Темы страницы подписки (`app/templates/subscription/`)**:
+  - Встроенные темы: `classic`, `modern_dark`, `minimal_glass`, `aurora_nord` (а также шаблоны `marzban_classic`, `marzban_flow` и `minimal_sub`).
+- **Дизайн-система и инструменты разработчика**:
+  - Формализованная спецификация UI в [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+  - Готовые `docker-compose.dev.yml` и `.env.dev` для локальной разработки.
 
-### Функции
+## Основные возможности
 
-- Готовый **Web UI**
-- **REST API** бэкэнд
-- Поддержка [**множества узлов**](#marzban-node) (для распределения инфраструктуры и масштабируемости)
-- Поддержка протоколов **Vmess**, **VLESS**, **Trojan** и **Shadowsocks**
-- Возможность активации **нескольких протоколов** для каждого пользователя
-- **Несколько пользователей** на одном inbound
-- **Несколько inbound** на **одном порту** (поддержка fallbacks)
-- Ограничения на основе **количества трафика** и **срока действия**
-- Ограничение трафика по **периодам** (например выдавать трафик на день, неделю и т. д.)
-- Поддержка **ссылок-подписок** совместимых с **V2ray** _(такие как V2RayNG, SingBox, Nekoray, и др.)_, **Clash** и **ClashMeta**
-- Автоматическая генерация **Ссылок** и **QRcode** 
-- Мониторинг ресурсов сервера и **использования трафика**
-- Настраиваемые конфигурации xray
-- Поддержка **TLS** и **REALITY** 
-- Встроенный **Telegram Bot**
-- Встроенный **Command Line Interface (CLI)**
-- **Несколько языков**
-- Модульная **система плагинов** с поддержкой GUI и REST API ([Руководство по плагинам](plugins/README.md))
-- Поддержка **Нескольких администраторов** (WIP)
+- Встроенный **React Web UI** со светлой/тёмной темой и мультиязычностью (EN, FA, RU, ZH)
+- Полноценный **REST API** с документацией Swagger UI (`/docs`) и ReDoc (`/redoc`)
+- Поддержка **нескольких нод** для распределённой инфраструктуры
+- Протоколы: **VMess**, **VLESS** (включая XTLS Vision), **Trojan**, **Shadowsocks** и **Hysteria2**
+- **Мультипротокол** и **мультиинбаунд** на одного пользователя, поддержка **Fallbacks**
+- Ограничения по **трафику** и **сроку действия**, а также **периодический** сброс трафика (ежедневно, еженедельно, ежемесячно и т.д.)
+- **Ссылки подписки**, совместимые с **V2Ray / Xray**, **Sing-box**, **Clash / ClashMeta** и **Outline**
+- Автоматическая генерация **Share-ссылок** и **QR-кодов**
+- Мониторинг системы, **статистика трафика** и настраиваемый `xray_config.json`
+- Встроенный **Telegram-бот** и **интерфейс командной строки (CLI)**
+
+# Быстрый старт (разработка)
+
+Запуск Marzeta локально через Docker Compose:
+
+```bash
+git clone https://github.com/cfuser0x11/marzeta.git
+cd marzeta
+docker compose -f docker-compose.dev.yml up --build
+```
+
+Конфигурация для разработки использует `.env.dev` (`DEBUG=True`, `DOCS=True`, логин/пароль по умолчанию `admin` / `admin`) и открывает панель по адресу `http://localhost:8000/dashboard/`, а API-документацию — на `http://localhost:8000/docs`.
 
 # Руководство по установке
 
-Установка Marzban с базой данных SQLite (по умолчанию):
+### Ручная установка
 
-```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install
-```
-
-Установка Marzban с базой данных MySQL:
-
-```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mysql
-```
-
-Установка Marzban с базой данных MariaDB:
-```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install --database mariadb
-```
-
-Когда установка будет завершена:
-- Вы увидите логи, которые можно остановить, нажав `Ctrl+C` или закрыв терминал.
-- Файлы Marzban будут размещены по адресу `/opt/marzban`.
-- Файл конфигурации будет размещен по адресу `/opt/marzban/.env` (см. [Конфигурация](#конфигурация)).
-- Файлы с данными будут размещены по адресу `/var/lib/marzban`.
-- По соображениям безопасности, панель управления Marzban недоступна через IP-адрес. Поэтому вам необходимо [получить SSL-сертификат](https://gozargah.github.io/marzban/ru/examples/issue-ssl-certificate) и получить доступ к панели управления Marzban, открыв веб-браузер и перейдя по адресу `https://YOUR_DOMAIN:8000/dashboard/` (замените YOUR_DOMAIN на ваш фактический домен).
-- Вы также можете использовать перенаправление портов SSH для локального доступа к панели управления Marzban без домена. Замените `user@serverip` на ваше фактическое имя пользователя SSH и IP-адрес сервера и выполните следующую команду:
-
-```bash
-ssh -L 8000:localhost:8000 user@serverip
-```
-
-Наконец, введите следующую ссылку в ваш браузер, чтобы получить доступ к панели управления Marzban:
-
-http://localhost:8000/dashboard/
-
-Вы потеряете доступ к панели управления, как только закроете терминал SSH. Поэтому этот метод рекомендуется использовать только для тестирования.
-
-Далее, Вам нужно создать главного администратора для входа в панель управления Marzban, выполнив следующую команду: 
-
-```bash
-marzban cli admin create --sudo
-```
-
-Готово! Теперь Вы можете войти, используя данные своей учетной записи.
-
-Для того, чтобы увидеть справочное сообщение от скрипта Marzban, выполните команду:
-
-```bash
-marzban --help
-```
-
-Если Вы хотите запустить проект, используя его исходный код, обратитесь к разделу ниже
-<details markdown="1">
-<summary><h3>Ручная установка</h3></summary>
-
-Установите xray на Ваш сервер.
-
-Вы можете сделать это, используя [Xray-install](https://github.com/XTLS/Xray-install):
+1. Установите **Xray-core** (например, через [Xray-install](https://github.com/XTLS/Xray-install)):
 
 ```bash
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
 ```
 
-Клонируйте этот проект и установите зависимости (Вам нужен Python >= 3.8):
+2. Клонируйте репозиторий и установите Python-зависимости (рекомендуется Python 3.12):
 
 ```bash
-git clone https://github.com/Gozargah/Marzban.git
-cd Marzban
-wget -qO- https://bootstrap.pypa.io/get-pip.py | python3 -
+git clone https://github.com/cfuser0x11/marzeta.git
+cd marzeta
 python3 -m pip install -r requirements.txt
 ```
 
-В качестве альтернативы для создания виртуальной среды можно использовать [Python Virtualenv](https://pypi.org/project/virtualenv/).
-
-Затем выполните следующую команду для запуска скрипта миграции базы данных:
+3. Выполните миграции базы данных:
 
 ```bash
 alembic upgrade head
 ```
 
-Если Вы хотите использовать `marzban-cli`, необходимо связать его с файлом в `$PATH`, сделать его исполняемым и установить:
-
-```bash
-sudo ln -s $(pwd)/marzban-cli.py /usr/bin/marzban-cli
-sudo chmod +x /usr/bin/marzban-cli
-marzban-cli completion install
-```
-
-Теперь настало время настройки.
-
-Создайте копию файла `.env.example`, посмотрите его и отредактируйте с помощью текстового редактора,например `nano`.
-
-Возможно, вам захочется изменить учетные данные администратора.
+4. Настройте переменные окружения:
 
 ```bash
 cp .env.example .env
-nano .env
+# Отредактируйте .env (задайте SUDO_USERNAME, SUDO_PASSWORD, XRAY_EXECUTABLE_PATH и т.д.)
 ```
 
-> Проверьте раздел [Конфигурации](#конфигурация) для получения большей информации.
-
-В завершение запустите приложение с помощью следующей команды:
+5. Запустите Marzeta:
 
 ```bash
 python3 main.py
 ```
 
-Для запуска с помощью linux systemctl (скопируйте файл marzban.service в `/var/lib/marzban/marzban.service`):
+По умолчанию панель доступна по адресу `http://127.0.0.1:8000/dashboard/`.
 
-```
-systemctl enable /var/lib/marzban/marzban.service
-systemctl start marzban
-```
+### Установка через Docker
 
-Для использования с nginx:
-
-```
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name  example.com;
-
-    ssl_certificate      /etc/letsencrypt/live/example.com/fullchain.pem;
-    ssl_certificate_key  /etc/letsencrypt/live/example.com/privkey.pem;
-
-    location ~* /(dashboard|statics|sub|api|docs|redoc|openapi.json) {
-        proxy_pass http://0.0.0.0:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-
-    # xray-core ws-path: /
-    # client ws-path: /marzban/me/2087
-    #
-    # All traffic is proxed through port 443, and send to the xray port(2087, 2088 etc.).
-    # The '/marzban' in location regex path can changed any characters by yourself.
-    #
-    # /${path}/${username}/${xray-port}
-    location ~* /marzban/.+/(.+)$ {
-        proxy_redirect off;
-        proxy_pass http://127.0.0.1:$1/;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_set_header Host $http_host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
+```bash
+docker compose up -d
 ```
 
-или:
+# Система плагинов
 
-```
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name  marzban.example.com;
+Marzeta поддерживает автономные плагины в каталоге `./plugins/<plugin_id>/` (настраивается через `PLUGINS_PATH` и `PLUGINS_ENABLED`).
 
-    ssl_certificate      /etc/letsencrypt/live/example.com/fullchain.pem;
-    ssl_certificate_key  /etc/letsencrypt/live/example.com/privkey.pem;
+| Уровень | Тип | Возможности |
+|---|---|---|
+| **Level 0** | `theme` | Пользовательские CSS-палитры, переменные светлой/тёмной темы Chakra UI |
+| **Level 1** | `module` | Theme + FastAPI `api/router.py`, `config.json`, автогенерируемый UI настроек, свои страницы |
+| **Level 2** | `core` | Module + `jobs.py` (APScheduler), доступ к gRPC Xray-core, кнопки в шапке, хуки `setup()` |
 
-    location / {
-        proxy_pass http://0.0.0.0:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
-}
-```
-
-По умолчанию приложение будет запускаться на `http://localhost:8000/dashboard`. Вы можете настроить его, изменив переменные окружения `UVICORN_HOST` и `UVICORN_PORT`.
-</details>
+Подробнее о создании и упаковке плагинов читайте в [plugins/README.md](./plugins/README.md).
 
 # Конфигурация
 
-> Ниже приведены настройки, которые можно задать с помощью переменных окружения поместив их в файл `.env`.
+Параметры задаются через переменные окружения, файл `.env` или динамически через **Центр управления Marzeta** (`/#/marzeta`):
 
-| Перменная                                | Описание                                                                                                                       |
-| ---------------------------------------- |--------------------------------------------------------------------------------------------------------------------------------|
-| SUDO_USERNAME                            | Имя пользователя главного администратора                                                                                       |
-| SUDO_PASSWORD                            | Пароль главного администратора                                                                                                 |
-| SQLALCHEMY_DATABASE_URL                  | Путь к файлу БД ([SQLAlchemy's docs](https://docs.sqlalchemy.org/en/20/core/engines.html#database-urls))                       |
-| UVICORN_HOST                             | Привязка приложения к хосту (по умолчанию: `0.0.0.0`)                                                                          |
-| UVICORN_PORT                             | Привязка приложения к порту (по умолчанию: `8000`)                                                                             |
-| UVICORN_UDS                              | Привязка приложения к UNIX domain socket                                                                                       |
-| UVICORN_SSL_CERTFILE                     | Адрес файла сертификата SSL                                                                                                    |
-| UVICORN_SSL_KEYFILE                      | Адрес файла ключа SSL                                                                                                          |
-| UVICORN_SSL_CA_TYPE                      | Тип центра сертификации ключа SSL. Используйте `private` для тестирования самоподписанных CA (по умолчанию: `public`)          |
-| XRAY_JSON                                | Адрес файла JSON конфигурации Xray. (по умолчанию: `xray_config.json`)                                                         |
-| XRAY_EXECUTABLE_PATH                     | Путь к бинарникам Xray  (по умолчанию: `/usr/local/bin/xray`)                                                                  |
-| XRAY_ASSETS_PATH                         | Путь к папке с рессурсными файлами для Xray (файлы geoip.dat и geosite.dat) (по умолчанию: `/usr/local/share/xray`)            |
-| XRAY_SUBSCRIPTION_URL_PREFIX             | Префикс адреса подписки                                                                                                        |
-| XRAY_FALLBACKS_INBOUND_TAG               | Если вы используете входящее соединение с несколькими резервными вариантами, укажите здесь его тег                             |
-| XRAY_EXCLUDE_INBOUND_TAGS                | Теги входящих соединений, которые не требуют управления и не должны быть включены в список прокси                              |
-| CUSTOM_TEMPLATES_DIRECTORY               | Путь к папке с пользовательскими шаблонами (по умолчанию: `app/templates`)                                                     |
-| CLASH_SUBSCRIPTION_TEMPLATE              | Шаблон для создания конфигурации Clash (по умолчанию: `clash/default.yml`)                                                     |
-| SUBSCRIPTION_PAGE_TEMPLATE               | Шаблон для страницы подписки (по умолчанию: `subscription/index.html`)                                                         |
-| HOME_PAGE_TEMPLATE                       | Шаблон главной страницы (по умолчанию: `home/index.html`)                                                                      |
-| TELEGRAM_API_TOKEN                       | Токен Telegram-бота  (полученный от [@botfather](https://t.me/botfather))                                                      |
-| TELEGRAM_ADMIN_ID                        | Числовой идентификатор администратора в Telegram (полученный от [@userinfobot](https://t.me/userinfobot))                      |
-| TELEGRAM_PROXY_URL                       | URL прокси для запуска Telegram-бота (если серверы Telegram заблокированы на вашем сервере).                                   |
-| JWT_ACCESS_TOKEN_EXPIRE_MINUTES          | Время истечения срока действия доступного токена в минутах, `0` означает "без истечения срока действия" (по умолчанию: `1440`) |
-| DOCS                                     | Активация документации API по адресам `/docs` и `/redoc`. (по умолчанию: `False`)                                              |
-| DEBUG                                    | Активация режима разработки (development) (по умолчанию: `False`)                                                              |
-| WEBHOOK_ADDRESS                          | Адрес Webhook для отправки уведомлений. Уведомления Webhook будут отправляться, если это значение было установлено             |
-| WEBHOOK_SECRET                           | Webhook secret будет передаваться с каждым запросом в виде `x-webhook-secret` в заголовке (по умолчанию: `None`)               |
-| NUMBER_OF_RECURRENT_NOTIFICATIONS        | Сколько раз повторять попытку отправки уведомления при обнаружении ошибки  (по умолчанию: `3`)                                 |
-| RECURRENT_NOTIFICATIONS_TIMEOUT          | Тайм-аут между каждым повторным запросом при обнаружении ошибки в секундах (по умолчанию: `180`)                               |
-| NOTIFY_REACHED_USAGE_PERCENT             | При каком проценте использования отправлять предупреждение (по умолчанию: `80`)                                                |
-| NOTIFY_DAYS_LEFT                         | Когда отправлять предупреждение об истечении срока действия (по умолчанию: `3`)                                                |
-| USERS_AUTODELETE_DAYS                    | Delete expired (and optionally limited users) after this many days (Negative values disable this feature, default: `-1`)       |
-| USER_AUTODELETE_INCLUDE_LIMITED_ACCOUNTS | Weather to include limited accounts in the auto-delete feature (default: `False`)                                              |
-| USE_CUSTOM_JSON_DEFAULT                  | Enable custom JSON config for ALL supported clients (default: `False`)                                                         |
-| USE_CUSTOM_JSON_FOR_V2RAYNG              | Enable custom JSON config only for V2rayNG (default: `False`)                                                                  |
-| USE_CUSTOM_JSON_FOR_STREISAND            | Enable custom JSON config only for Streisand (default: `False`)                                                                |
-| USE_CUSTOM_JSON_FOR_V2RAYN               | Enable custom JSON config only for V2rayN (default: `False`)                                                                   |
-
-# документация
-
-[Документация Marzban](https://gozargah.github.io/marzban/ru/) предоставляет все необходимые руководства для начала работы и доступна на трех языках: фарси, английском и русском. Для полного охвата всех аспектов проекта требуется значительное количество усилий. Мы приветствуем и ценим ваш вклад в улучшение документации. Вы можете внести свой вклад в этот [репозиторий на GitHub](https://github.com/Gozargah/gozargah.github.io).
+| Переменная | Описание |
+|---|---|
+| `SUDO_USERNAME` | Логин суперадминистратора |
+| `SUDO_PASSWORD` | Пароль суперадминистратора |
+| `SQLALCHEMY_DATABASE_URL` | URL базы данных (SQLite, MySQL, MariaDB, PostgreSQL) |
+| `UVICORN_HOST` | Хост для привязки приложения (по умолчанию: `0.0.0.0`) |
+| `UVICORN_PORT` | Порт приложения (по умолчанию: `8000`) |
+| `UVICORN_UDS` | Привязка к UNIX domain socket |
+| `UVICORN_SSL_CERTFILE` | Файл SSL-сертификата для HTTPS |
+| `UVICORN_SSL_KEYFILE` | Файл SSL-ключа для HTTPS |
+| `UVICORN_SSL_CA_TYPE` | Тип SSL CA: `public` или `private` (по умолчанию: `public`) |
+| `DASHBOARD_PATH` | URL-путь панели управления (по умолчанию: `/dashboard/`) |
+| `XRAY_JSON` | Путь к файлу конфигурации Xray JSON (по умолчанию: `./xray_config.json`) |
+| `XRAY_EXECUTABLE_PATH` | Путь к бинарнику Xray (по умолчанию: `/usr/local/bin/xray`) |
+| `XRAY_ASSETS_PATH` | Путь к geo-файлам Xray (по умолчанию: `/usr/local/share/xray`) |
+| `XRAY_SUBSCRIPTION_URL_PREFIX` | Префикс URL подписок |
+| `XRAY_SUBSCRIPTION_PATH` | Маршрут подписки (по умолчанию: `sub`) |
+| `XRAY_FALLBACKS_INBOUND_TAG` | Тег инбаунда с поддержкой fallbacks |
+| `XRAY_EXCLUDE_INBOUND_TAGS` | Теги инбаундов через пробел, исключаемые из ссылок пользователей |
+| `PLUGINS_PATH` | Каталог с плагинами Marzeta (по умолчанию: `./plugins`) |
+| `PLUGINS_ENABLED` | Включить или отключить движок плагинов (по умолчанию: `True`) |
+| `SUBSCRIPTION_PAGE_THEME` | Тема страницы подписки: `classic`, `modern_dark`, `minimal_glass`, `aurora_nord` |
+| `SUBSCRIPTION_PAGE_TEMPLATE` | Пользовательский шаблон страницы подписки (по умолчанию: `subscription/index.html`) |
+| `CUSTOM_TEMPLATES_DIRECTORY` | Каталог пользовательских шаблонов |
+| `TELEGRAM_API_TOKEN` | Токен Telegram-бота |
+| `TELEGRAM_ADMIN_ID` | Числовые Telegram ID администраторов через запятую |
+| `TELEGRAM_LOGGER_CHANNEL_ID` | ID Telegram-канала для системных логов |
+| `TELEGRAM_PROXY_URL` | URL прокси для Telegram-бота |
+| `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` | Время жизни токена доступа в минутах (`0` — бессрочно, по умолчанию: `1440`) |
+| `DOCS` | Включить Swagger UI (`/docs`) и ReDoc (`/redoc`) (по умолчанию: `False`) |
+| `DEBUG` | Режим отладки (по умолчанию: `False`) |
+| `WEBHOOK_ADDRESS` | URL вебхуков через запятую для уведомлений о событиях пользователей |
+| `WEBHOOK_SECRET` | Секрет, отправляемый в заголовке `x-webhook-secret` |
+| `USERS_AUTODELETE_DAYS` | Автоудаление истёкших пользователей через N дней (`-1` — отключено) |
+| `USE_CUSTOM_JSON_DEFAULT` | Включить кастомный JSON-конфиг для всех поддерживаемых клиентов (по умолчанию: `False`) |
+| `USE_CUSTOM_JSON_FOR_V2RAYN` | Включить кастомный JSON-конфиг для v2rayN (по умолчанию: `False`) |
+| `USE_CUSTOM_JSON_FOR_V2RAYNG` | Включить кастомный JSON-конфиг для v2rayNG (по умолчанию: `False`) |
+| `USE_CUSTOM_JSON_FOR_STREISAND` | Включить кастомный JSON-конфиг для Streisand (по умолчанию: `False`) |
+| `USE_CUSTOM_JSON_FOR_HAPP` | Включить кастомный JSON-конфиг для Happ (по умолчанию: `False`) |
 
 # API
 
-Marzban предоставляет REST API, позволяющий разработчикам программно взаимодействовать с сервисами Marzban. Для просмотра документации по API в Swagger UI или ReDoc установите  переменную `DOCS=True` и перейдите по ссылкам `/docs` и `/redoc`.
+Marzeta предоставляет полноценный REST API. Установите `DOCS=True`, чтобы открыть интерактивную документацию по адресам `/docs` (Swagger UI) и `/redoc`.
 
-# Backup
+# Telegram-бот
 
-Всегда полезно регулярно создавать резервные копии файлов Marzban, чтобы предотвратить потерю данных в случае системных сбоев или случайного удаления. Ниже приведены шаги для создания резервной копии Marzban:
+Для включения встроенного Telegram-бота:
 
-1. По умолчанию все важные файлы Marzban сохраняются в папке `/var/lib/marzban` (в версиях Docker). Скопируйте весь каталог `/var/lib/marzban` в выбранное вами место резервного копирования, например на внешний жесткий диск или в облачное хранилище.
-2. Кроме того, не забудьте сделать резервную копию файла env, содержащего переменные конфигурации, а также файла конфигурации Xray. Если вы устанавливали Marzban с помощью marzban-scripts (рекомендуемый подход к установке), то env и другие конфигурации должны находиться в каталоге `/opt/marzban/`.
+1. Укажите в `TELEGRAM_API_TOKEN` токен бота от [@botfather](https://t.me/botfather).
+2. Укажите в `TELEGRAM_ADMIN_ID` ваш числовой Telegram ID (можно узнать через [@userinfobot](https://t.me/userinfobot)).
 
-Выполнив эти действия, вы сможете обеспечить резервное копирование всех файлов и данных Marzban, а также переменных конфигурации и конфигурации Xray на случай, если в будущем потребуется их восстановить. Не забывайте регулярно обновлять резервные копии, чтобы поддерживать их в актуальном состоянии.
+# CLI
 
-# Telegram Bot
-
-Marzban поставляется с встроенным ботом Telegram, который может управлять сервером, создавать и удалять пользователей, а также отправлять уведомления. Этот бот можно легко включить, выполнив несколько простых шагов, и он предоставляет удобный способ взаимодействия с Marzban без необходимости каждый раз заходить на сервер.
-
-Чтобы включить Telegram-бота, выполните следующие действия:
-
-1. установите `TELEGRAM_API_TOKEN` в качестве API-токена вашего бота.
-2. установите `TELEGRAM_ADMIN_ID` в качестве цифрового ID вашего Telegram-аккаунта, который вы можете получить от [@userinfobot](https://t.me/userinfobot)
-
-Сервис резервного копирования Marzban эффективно архивирует все необходимые файлы и отправляет их вашему указанному Telegram-боту. Он поддерживает базы данных SQLite, MySQL и MariaDB. Одной из ключевых особенностей является автоматизация, позволяющая настроить расписание резервного копирования, например, каждый час. При этом ограничений на размер файлов для загрузки в Telegram через бота нет: если файл превышает лимит, он будет автоматически разделен и отправлен частями. Также можно запустить резервное копирование вручную в любой момент.
-
-Установка последней версии Marzban:
+Управление администраторами, пользователями и системными задачами доступно через `marzban-cli.py`:
 
 ```bash
-sudo bash -c "$(curl -sL https://github.com/Gozargah/Marzban-scripts/raw/master/marzban.sh)" @ install-script
+python3 marzban-cli.py --help
 ```
 
-Настройка сервиса резервного копирования:
+Подробнее см. в [cli/README.md](./cli/README.md).
 
-```bash
-marzban backup-service
-```
+# Ноды
 
-Мгновенное резервное копирование:
+Marzeta поддерживает распределённые ноды (`app/xray/node.py`) для мультирегионального развёртывания, балансировки нагрузки и учёта трафика с коэффициентами.
 
-```bash
-marzban backup
-```
+# Webhook-уведомления
 
-# Marzban CLI
-
-Marzban поставляется с встроенным CLI под названием `marzban-cli`, который позволяет администраторам напрямую взаимодействовать с ним.
-
-Если вы установили Marzban с помощью скрипта установки, то доступ к командам cli можно получить, выполнив команду:
-
-```bash
-marzban cli [OPTIONS] COMMAND [ARGS]...
-```
-
-Для получения дополнительной информации можно ознакомиться с [документацией по Marzban CLI](./cli/README.md).
-
-# Marzban Node
-
-Проект Marzban представляет [Marzban-node](https://github.com/gozargah/marzban-node), который помогает Вам в распределении инфраструктуры. С помощью Marzban-node можно распределить инфраструктуру по нескольким узлам, получив такие преимущества, как высокая доступность, масштабируемость и гибкость. Marzban-node позволяет пользователям подключаться к различным серверам, предоставляя им гибкость в выборе, а не ограничиваться только одним сервером.
-Более подробная информация и инструкции по установке приведены в [официальной документации Marzban-node](https://github.com/gozargah/marzban-node).
-
-
-# Webhook уведомления
-
-Вы можете задать адрес webhook, и Marzban будет отправлять уведомления на этот адрес.
-
-Запросы будут отправляться в виде POST-запроса на адрес, указанный в `WEBHOOK_ADDRESS`, с `WEBHOOK_SECRET` в качестве `x-webhook-secret` в заголовках.
-
-Пример запроса, отправленного Marzban:
-
-```
-Headers:
-Host: 0.0.0.0:9000
-User-Agent: python-requests/2.28.1
-Accept-Encoding: gzip, deflate
-Accept: */*
-Connection: keep-alive
-x-webhook-secret: something-very-very-secret
-Content-Length: 107
-Content-Type: application/json
-
-
-
-Body:
-{"username": "marzban_test_user", "action": "user_updated", "enqueued_at": 1680506457.636369, "tries": 0}
-```
-
-Различные типы действий: `user_created`, `user_updated`, `user_deleted`, `user_limited`, `user_expired`, `user_disabled`, `user_enabled`
-
-# Поддержка
-
-Если вы нашли Marzban полезным и хотели бы поддержать его развитие, вы можете сделать пожертвование в одной из следующих криптовалютных сетей:
-
-- TRON network (TRC20): `TX8kJoDcowQPBFTYHAJR36GyoUKP1Xwzkb`
-- ETH, BNB, MATIC network (ERC20, BEP20): `0xFdc9ad32454FA4fc4733270FCc12ddBFb68b83F7`
-- Bitcoin network: `bc1qpys2nefgsjjgae3g3gqy9crsv3h3rm96tlkz0v`
-- Dogecoin network: `DJAocBAu8y6LwhDKUktLAyzV8xyoFeHH6R`
-- TON network: `EQAVf-7hAXHlF-jmrKE44oBwN7HGQFVBLAtrOsev5K4qR4P8`
-
-Спасибо за поддержку!
+Укажите `WEBHOOK_ADDRESS` (и при необходимости `WEBHOOK_SECRET`), чтобы получать POST-уведомления о событиях: `user_created`, `user_updated`, `user_deleted`, `user_limited`, `user_expired`, `user_disabled`, `user_enabled`.
 
 # Лицензия
 
-Сделано в [Unknown!] и опубликовано под [AGPL-3.0](./LICENSE).
-
-# Участники
-
-Мы ❤️‍🔥 участников проекта! Если вы хотите внести свой вклад, пожалуйста, ознакомьтесь с нашим [Contributing Guidelines](CONTRIBUTING.md) и не стесняйтесь отправлять запросы на исправление ошибок или сообщить о проблеме. Мы также приглашаем вас присоединиться к нашей группе [Telegram](https://t.me/gozargah_marzban) для получения поддержки.
-
-Проверьте [open issues](https://github.com/gozargah/marzban/issues), чтобы помочь развитию этого проекта.
-
-<p align="center">
-Спасибо всем участникам, благодаря которым Marzban становится лучше:
-</p>
-<p align="center">
-<a href="https://github.com/Gozargah/Marzban/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Gozargah/Marzban" />
-</a>
-</p>
-<p align="center">
-  Made with <a rel="noopener noreferrer" target="_blank" href="https://contrib.rocks">contrib.rocks</a>
-</p>
+Распространяется под лицензией [AGPL-3.0](./LICENSE).
