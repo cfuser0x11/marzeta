@@ -6,11 +6,17 @@ on:
       - marzeta
       - main
       - dev
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
   pull_request:
     branches:
       - marzeta
       - main
       - dev
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
 
 jobs:
   backend:
