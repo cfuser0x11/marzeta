@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="./docs/assets/logo_wider_gap.svg" alt="Marzeta Logo" width="480" />
+  <img src="./docs/assets/logo_wider_gap.svg" alt="Marzeta Logo" width="760" />
 </p>
-
-<h1 align="center">Marzeta</h1>
 
 <p align="center">
     Unified Proxy Management & Anti-Censorship Platform Powered by <a href="https://github.com/XTLS/Xray-core">Xray-core</a>
