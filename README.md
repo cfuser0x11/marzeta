@@ -17,12 +17,15 @@
   <a href="./README-ru.md">Русский</a>
 </p>
 
+<p align="center">
+  <img src="./docs/screenshots/preview.png" alt="Marzeta screenshots" width="760" />
+</p>
+
 ## Table of Contents
 
 - [Overview](#overview)
   - [What's New in Marzeta](#whats-new-in-marzeta)
   - [Core Features](#core-features)
-- [Screenshots](#screenshots)
 - [Quick Start (Development)](#quick-start-development)
 - [Installation Guide](#installation-guide)
 - [Plugin System](#plugin-system)
@@ -69,28 +72,6 @@
 - Automated **Share link** and **QR code** generation
 - System monitoring, **traffic statistics**, and customizable `xray_config.json`
 - Integrated **Telegram Bot** and **Command Line Interface (CLI)**
-
-# Screenshots
-
-### Dashboard
-<p align="center">
-  <img src="./docs/screenshots/02_dashboard.png" alt="Marzeta Dashboard" width="800" />
-</p>
-
-### Marzeta Control Center
-<p align="center">
-  <img src="./docs/screenshots/03_marzeta_settings.png" alt="Marzeta Control Center" width="800" />
-</p>
-
-### Plugin Manager
-<p align="center">
-  <img src="./docs/screenshots/04_plugins.png" alt="Marzeta Plugins" width="800" />
-</p>
-
-### Login
-<p align="center">
-  <img src="./docs/screenshots/01_login.png" alt="Marzeta Login" width="800" />
-</p>
 
 # Quick Start (Development)
 
