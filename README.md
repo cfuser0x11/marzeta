@@ -11,6 +11,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/cfuser0x11/marzeta/actions/workflows/build.yml" target="_blank">
+    <img src="https://img.shields.io/github/actions/workflow/status/cfuser0x11/marzeta/build.yml?style=flat-square&label=CI" alt="CI Status" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/github/license/cfuser0x11/marzeta?style=flat-square" alt="License" />
+  </a>
+</p>
+
+<p align="center">
   <a href="./README.md">English</a> /
   <a href="./README-fa.md">فارسی</a> /
   <a href="./README-zh-cn.md">简体中文</a> /
