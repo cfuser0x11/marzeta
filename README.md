@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/screenshots/preview.png" alt="Marzeta screenshots" width="760" />
+  <img src="./docs/screenshots/preview.png" alt="Marzeta screenshots" width="512" />
 </p>
 
 ## Table of Contents
